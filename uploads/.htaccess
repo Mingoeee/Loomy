@@ -1,0 +1,4 @@
+# upload hanya boleh berisi gambar/audio: blokir eksekusi script
+<FilesMatch "\.(php|phtml|phar|php[0-9])$">
+  Require all denied
+</FilesMatch>

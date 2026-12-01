@@ -1,0 +1,7 @@
+/* assets/css/guru.css - khusus halaman Guru */
+.who[href]:hover{text-decoration:underline}
+.layout-form{max-width:560px}
+.layout-form fieldset{border:1px solid #222;border-radius:12px;background:var(--top);padding:16px 20px;margin:0 0 20px}
+.layout-form legend{font-family:var(--fh);font-weight:700;padding:0 8px}
+.layout-form .radios{flex-wrap:wrap;gap:24px}
+.mcard .macts{justify-content:flex-end}
