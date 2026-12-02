@@ -118,7 +118,7 @@
   .card:focus-visible { outline: 4px solid var(--orange); outline-offset: 3px; }
 
   .icon { font-size: 16cqh; line-height: 1; }
-  .icon gambar { height: 21cqh; display: block; }
+  .icon img { height: 21cqh; display: block; }
   .label {
     font-family: 'Marykate', 'Fredoka', sans-serif;
     font-size: 6.4cqh;
@@ -166,17 +166,17 @@
 
     <div class="cards">
       <button class="card" data-go="jadwal.html">
-        <span class="icon" aria-hidden="true"><gambar src="gambar/jadwal.png" alt="" onerror="this.replaceWith('📅')"></span>
+        <span class="icon" aria-hidden="true"><img src="gambar/jadwal.png" alt="" onerror="this.replaceWith('📅')"></span>
         <span class="label">Jadwal</span>
       </button>
 
       <button class="card" data-go="materi">
-        <span class="icon" aria-hidden="true"><gambar src="gambar/materi.png" alt="" onerror="this.replaceWith('📚')"></span>
+        <span class="icon" aria-hidden="true"><img src="gambar/materi.png" alt="" onerror="this.replaceWith('📚')"></span>
         <span class="label">Materi</span>
       </button>
 
       <button class="card" data-go="kuis.html">
-        <span class="icon" aria-hidden="true"><gambar src="gambar/kuis.png" alt="" onerror="this.replaceWith('❓')"></span>
+        <span class="icon" aria-hidden="true"><img src="gambar/kuis.png" alt="" onerror="this.replaceWith('❓')"></span>
         <span class="label">Kuis</span>
       </button>
     </div>
@@ -191,17 +191,17 @@
 
     <div class="cards">
       <button class="card" data-go="huruf.html">
-        <span class="icon" aria-hidden="true"><gambar src="gambar/huruf.png" alt="" onerror="this.replaceWith('🔤')"></span>
+        <span class="icon" aria-hidden="true"><img src="gambar/huruf.png" alt="" onerror="this.replaceWith('🔤')"></span>
         <span class="label">Huruf</span>
       </button>
 
       <button class="card" data-go="angka.html">
-        <span class="icon" aria-hidden="true"><gambar src="gambar/angka.png" alt="" onerror="this.replaceWith('🔢')"></span>
+        <span class="icon" aria-hidden="true"><img src="gambar/angka.png" alt="" onerror="this.replaceWith('🔢')"></span>
         <span class="label">Angka</span>
       </button>
 
       <button class="card" data-go="warna.html">
-        <span class="icon" aria-hidden="true"><gambar src="gambar/warna.png" alt="" onerror="this.replaceWith('🎨')"></span>
+        <span class="icon" aria-hidden="true"><img src="gambar/warna.png" alt="" onerror="this.replaceWith('🎨')"></span>
         <span class="label">Warna</span>
       </button>
     </div>
@@ -252,7 +252,7 @@
     tampilkan('menu');
   });
   document.getElementById('kembali-start').addEventListener('click', function () {
-    window.location.href = 'index.html'; // ganti dengan nama file layar Start kamu
+    window.location.href = 'index.php'; // ganti dengan nama file layar Start kamu
   });
 </script>
 </body>

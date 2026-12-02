@@ -43,7 +43,7 @@
       container-type: inline-size;
 
       /* gambar taman bermain (anak-anak jungkat-jungkit dll) */
-      background: url("background.png") center / 100% 100% no-repeat;
+      background: url("gambar/background.png") center / 100% 100% no-repeat;
     }
 
     /* setiap "layar" menutupi seluruh area game */
@@ -423,20 +423,9 @@
   </div>
 
   <script>
-    // ambil elemen-elemen yang akan dikontrol
-    var layarStart = document.getElementById("screen-start");
-    var layarMenu  = document.getElementById("screen-menu");
-
-    // klik Start -> sembunyikan layar awal, tampilkan layar menu
+    // klik Start -> pindah ke halaman menu
     document.getElementById("btn-start").onclick = function () {
-      layarStart.classList.add("hidden");
-      layarMenu.classList.remove("hidden");
-    };
-
-    // klik Kembali -> kebalikannya
-    document.getElementById("btn-kembali").onclick = function () {
-      layarMenu.classList.add("hidden");
-      layarStart.classList.remove("hidden");
+      window.location.href = "menu.php";
     };
   </script>
 
