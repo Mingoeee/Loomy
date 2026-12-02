@@ -56,7 +56,7 @@ if (is_post()) {
       <button class="btn" type="submit" style="width:100%">Masuk</button>
     </form>
     <!-- Kembali ke halaman Start murid -->
-    <a class="login-back" href="<?= e(url('murid/index.php')) ?>">Kembali ke halaman utama</a>
+    <a class="login-back" href="<?= e(url('index.php')) ?>">Kembali ke halaman utama</a>
     <small>&copy; <?= date('Y') ?> Loomy</small>
   </section>
 </div>
