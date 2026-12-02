@@ -43,7 +43,7 @@
       container-type: inline-size;
 
       /* gambar taman bermain (anak-anak jungkat-jungkit dll) */
-      background: url("gambar/background.png") center / 100% 100% no-repeat;
+      background: url("murid/gambar/background.png") center / 100% 100% no-repeat;
     }
 
     /* setiap "layar" menutupi seluruh area game */
@@ -406,7 +406,7 @@
       <!-- tombol login operator/guru di pojok kiri atas (hanya ikon).
            File ini ada di folder murid/, sedangkan halaman login ada di folder auth/,
            jadi alamatnya naik satu folder dulu: ../auth/login.php -->
-      <a class="btn-login" href="../auth/login.php" aria-label="Login operator atau guru" title="Login operator / guru">
+      <a class="btn-login" href="auth/login.php" aria-label="Login operator atau guru" title="Login operator / guru">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="8" r="4.2" fill="#000"/>
           <path d="M3.5 21c0-4.7 3.8-7.5 8.5-7.5s8.5 2.8 8.5 7.5z" fill="#000"/>
@@ -426,7 +426,7 @@
   <script>
     // klik Start -> pindah ke halaman menu
     document.getElementById("btn-start").onclick = function () {
-      window.location.href = "menu.php";
+      window.location.href = "murid/menu.php";
     };
   </script>
 

@@ -215,7 +215,7 @@
 
   // Tombol Kembali -> layar Start
   document.getElementById('kembali-start').addEventListener('click', function () {
-    window.location.href = 'index.php';
+    window.location.href = '../index.php';
   });
 </script>
 </body>
