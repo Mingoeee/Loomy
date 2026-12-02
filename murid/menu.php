@@ -96,6 +96,9 @@
     margin-top: 4cqh;
   }
 
+  /* Susunan 2 kartu besar, dipakai di layar Materi Huruf */
+  .cards.dua { width: 70cqw; gap: 20cqw; }
+
   .card {
     flex: 1;
     height: 36cqh;
@@ -165,12 +168,12 @@
     <h1>Pilih Kategori!</h1>
 
     <div class="cards">
-      <button class="card" data-go="jadwal.html">
+      <button class="card" data-go="jadwal.php">
         <span class="icon" aria-hidden="true"><img src="gambar/jadwal.png" alt="" onerror="this.replaceWith('📅')"></span>
         <span class="label">Jadwal</span>
       </button>
 
-      <button class="card" data-go="materi">
+      <button class="card" data-go="materi.php">
         <span class="icon" aria-hidden="true"><img src="gambar/materi.png" alt="" onerror="this.replaceWith('📚')"></span>
         <span class="label">Materi</span>
       </button>
@@ -185,41 +188,9 @@
     <button class="kembali" id="kembali-start">Kembali</button>
   </main>
 
-  <!-- ===== LAYAR 2: Sub-menu Materi ===== -->
-  <main id="materi" class="screen">
-    <h1>Mau belajar apa?</h1>
-
-    <div class="cards">
-      <button class="card" data-go="huruf.html">
-        <span class="icon" aria-hidden="true"><img src="gambar/huruf.png" alt="" onerror="this.replaceWith('🔤')"></span>
-        <span class="label">Huruf</span>
-      </button>
-
-      <button class="card" data-go="angka.html">
-        <span class="icon" aria-hidden="true"><img src="gambar/angka.png" alt="" onerror="this.replaceWith('🔢')"></span>
-        <span class="label">Angka</span>
-      </button>
-
-      <button class="card" data-go="warna.html">
-        <span class="icon" aria-hidden="true"><img src="gambar/warna.png" alt="" onerror="this.replaceWith('🎨')"></span>
-        <span class="label">Warna</span>
-      </button>
-    </div>
-
-    <!-- Kembali ke menu utama -->
-    <button class="kembali" id="kembali-menu">Kembali</button>
-  </main>
-
 </div>
 
 <script>
-  // Pindah antar layar (menu utama <-> sub-menu Materi)
-  function tampilkan(id) {
-    document.querySelectorAll('.screen').forEach(function (s) {
-      s.classList.toggle('active', s.id === id);
-    });
-  }
-
   // Suara pendek: menyebut nama kartu (membantu anak yang belum bisa membaca)
   function bicara(teks) {
     try {
@@ -231,28 +202,20 @@
     } catch (e) { /* kalau browser tidak mendukung, abaikan */ }
   }
 
-  // Semua kartu
+  // Semua kartu: sebut namanya, lalu pindah halaman
   document.querySelectorAll('.card').forEach(function (kartu) {
     kartu.addEventListener('click', function () {
       var nama = kartu.querySelector('.label').textContent;
       var tujuan = kartu.dataset.go;
       bicara(nama);
-
-      if (tujuan === 'materi') {
-        tampilkan('materi');
-      } else {
-        // tunggu sebentar supaya suaranya sempat terdengar
-        setTimeout(function () { window.location.href = tujuan; }, 600);
-      }
+      // tunggu sebentar supaya suaranya sempat terdengar
+      setTimeout(function () { window.location.href = tujuan; }, 600);
     });
   });
 
-  // Tombol Kembali
-  document.getElementById('kembali-menu').addEventListener('click', function () {
-    tampilkan('menu');
-  });
+  // Tombol Kembali -> layar Start
   document.getElementById('kembali-start').addEventListener('click', function () {
-    window.location.href = 'index.php'; // ganti dengan nama file layar Start kamu
+    window.location.href = '../index.php';
   });
 </script>
 </body>

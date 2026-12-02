@@ -120,7 +120,8 @@
     </svg>
   </button>
 
-  <button class="round-btn" id="btnBack" aria-label="Kembali ke 1">
+  <!-- Tombol kembali: pulang ke sub-menu Materi -->
+  <button class="round-btn" id="btnBack" aria-label="Kembali ke menu Materi">
     <svg viewBox="0 0 64 64" fill="#fff">
       <path d="M26 10 4 30l22 20V38c14 0 24 3 32 16 0-18-8-30-32-32z"/>
     </svg>
@@ -156,7 +157,9 @@
 /* ================= DATA ANGKA 1-30 =================
    Objek dipilih acak (sudah diacak tetap, tidak berurutan).
    Gambar memakai foto yang sama dengan halaman huruf (folder "gambar/").
-   Ganti objek angka tertentu cukup dengan mengubah baris di bawah. */
+   Ganti objek angka tertentu cukup dengan mengubah baris di bawah.
+   Catatan: nama file harus SAMA PERSIS dengan yang ada di folder gambar
+   (termasuk ekstensinya: .jpeg / .jpg / .png). */
 const objekAngka = [
   ["Vas",     "gambar/vas.jpeg"],       // 1
   ["Kucing",  "gambar/kucing.jpeg"],    // 2
@@ -184,7 +187,7 @@ const objekAngka = [
   ["Elang",   "gambar/elang.jpeg"],     // 24
   ["Harimau", "gambar/harimau.jpeg"],   // 25
   ["Xilofon", "gambar/xilofon.jpeg"],   // 26
-  ["Qur'an",  "gambar/quran.jpeg"],     // 27
+  ["Qur'an",  "gambar/qur'an.jpeg"],    // 27  (nama file di folder: qur'an)
   ["Bola",    "gambar/bola.jpeg"],      // 28
   ["Donat",   "gambar/donat.jpeg"],     // 29
   ["Pisang",  "gambar/pisang.jpeg"],    // 30
@@ -314,7 +317,13 @@ function updateSoundBtn() {
 
 $('btnNext').onclick = () => go(1);
 $('btnPrev').onclick = () => go(-1);
-$('btnBack').onclick = () => { n = 1; render(); if (soundOn) speak(); };
+
+// Tombol kembali -> ke menu, langsung buka sub-menu "Mau belajar apa?"
+$('btnBack').onclick = () => {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  window.location.href = 'menu.php#materi';
+};
+
 $('btnSound').onclick = () => {
   soundOn = !soundOn;
   updateSoundBtn();
