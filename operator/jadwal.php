@@ -14,7 +14,7 @@ $st = $pdo->prepare("SELECT COUNT(*) FROM jadwal $where"); $st->execute($par); $
 [$page, $off, $max] = paginasi($total, 8);
 $st = $pdo->prepare("SELECT * FROM jadwal $where ORDER BY tanggal, jam_mulai LIMIT 8 OFFSET $off"); $st->execute($par); $rows = $st->fetchAll();
 $role = 'operator'; $judul = 'Jadwal'; $menu = 'jadwal';
-require __DIR__ . '/../templates/header.php';
+require __DIR__ . '/../template/header.php';
 ?>
 <form class="toolbar" method="get">
   <div class="search"><input type="search" name="q" value="<?= e($q) ?>" placeholder="Cari Jadwal" aria-label="Cari jadwal"><?= ikon_cari() ?></div>
@@ -33,4 +33,4 @@ require __DIR__ . '/../templates/header.php';
   <?php endforeach; if (!$rows): ?><div class="empty">Belum ada jadwal.</div><?php endif; ?>
 </div>
 <?= pager($page, $max) ?>
-<?php require __DIR__ . '/../templates/footer.php'; ?>
+<?php require __DIR__ . '/../template/footer.php'; ?>

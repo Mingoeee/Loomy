@@ -17,7 +17,7 @@ $st = $pdo->prepare("SELECT s.*, m.kategori FROM soal s LEFT JOIN materi m ON m.
 $st->execute(["%$q%"]); $rows = $st->fetchAll();
 $semua = (int) $pdo->query('SELECT COUNT(*) FROM soal')->fetchColumn();
 $role = 'operator'; $judul = 'Kuis'; $menu = 'kuis';
-require __DIR__ . '/../templates/header.php';
+require __DIR__ . '/../template/header.php';
 ?>
 <form class="toolbar" method="get">
   <div class="search"><input type="search" name="q" value="<?= e($q) ?>" placeholder="Cari Soal" aria-label="Cari soal"><?= ikon_cari() ?></div>
@@ -32,4 +32,4 @@ require __DIR__ . '/../templates/header.php';
 </div>
 <p class="total muted" style="margin-top:14px">Total <?= $semua ?> soal</p>
 <?= pager($page, $max) ?>
-<?php require __DIR__ . '/../templates/footer.php'; ?>
+<?php require __DIR__ . '/../template/footer.php'; ?>

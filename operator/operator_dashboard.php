@@ -11,7 +11,7 @@ $jml = [
 $terdekat = $pdo->query('SELECT * FROM jadwal WHERE tanggal >= CURDATE() ORDER BY tanggal, jam_mulai LIMIT 3')->fetchAll();
 $terbaru = $pdo->query('SELECT h.nilai,h.status_koreksi,m.nama FROM hasil_kuis h JOIN murid m ON m.id=h.murid_id ORDER BY h.dikerjakan_at DESC LIMIT 3')->fetchAll();
 $role = 'operator'; $judul = 'Dashboard'; $menu = 'dashboard';
-require __DIR__ . '/../templates/header.php';
+require __DIR__ . '/../template/header.php';
 ?>
 <h2 class="greet">Halo, <?= e($USER['nama']) ?></h2>
 <div class="stats">
@@ -36,4 +36,4 @@ require __DIR__ . '/../templates/header.php';
     <?php endforeach; if (!$terbaru): ?><p class="empty">Belum ada hasil kuis.</p><?php endif; ?>
   </div>
 </div>
-<?php require __DIR__ . '/../templates/footer.php'; ?>
+<?php require __DIR__ . '/../template/footer.php'; ?>

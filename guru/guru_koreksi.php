@@ -33,4 +33,4 @@ require __DIR__ . '/../template/header.php';
     <div class="form-act" style="justify-content:flex-start"><button class="btn btn-ok lg" type="submit">Simpan koreksi</button><a class="btn btn-bad lg" href="guru_laporan.php">Batal</a></div>
   </form>
 </div>
-<?php require __DIR__ . '/../templates/footer.php'; ?>
+<?php require __DIR__ . '/../template/footer.php'; ?>

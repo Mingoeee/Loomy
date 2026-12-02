@@ -15,7 +15,7 @@ $q = trim($_GET['q'] ?? '');
 $st = $pdo->prepare('SELECT * FROM materi WHERE judul LIKE ? OR kategori LIKE ? OR konten LIKE ? ORDER BY kategori, id');
 $st->execute(["%$q%", "%$q%", "%$q%"]); $rows = $st->fetchAll();
 $role = 'operator'; $judul = 'Materi'; $menu = 'materi';
-require __DIR__ . '/../templates/header.php';
+require __DIR__ . '/../template/header.php';
 ?>
 <form class="toolbar" method="get">
   <div class="search"><input type="search" name="q" value="<?= e($q) ?>" placeholder="Cari Materi" aria-label="Cari materi"><?= ikon_cari() ?></div>
@@ -28,4 +28,4 @@ require __DIR__ . '/../templates/header.php';
     echo kartu_materi($m, $aksi);
   endforeach; if (!$rows): ?><div class="empty" style="grid-column:1/-1">Materi belum tersedia.</div><?php endif; ?>
 </div>
-<?php require __DIR__ . '/../templates/footer.php'; ?>
+<?php require __DIR__ . '/../template/footer.php'; ?>

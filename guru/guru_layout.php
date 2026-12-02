@@ -24,4 +24,4 @@ require __DIR__ . '/../template/header.php';
     <?php endforeach; ?></div></fieldset>
   <button class="btn btn-ok lg" type="submit">Simpan</button>
 </form>
-<?php require __DIR__ . '/../templates/footer.php'; ?>
+<?php require __DIR__ . '/../template/footer.php'; ?>

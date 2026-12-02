@@ -5,7 +5,7 @@ $q = trim($_GET['q'] ?? '');
 $st = $pdo->prepare("SELECT nama, email, telepon, jabatan FROM users WHERE role='guru' AND (nama LIKE ? OR email LIKE ?) ORDER BY nama");
 $st->execute(["%$q%", "%$q%"]); $rows = $st->fetchAll();
 $judulCetak = 'Data Guru'; $subCetak = $q !== '' ? 'Pencarian: ' . $q : 'Semua Guru';
-require __DIR__ . '/../templates/cetak_atas.php';
+require __DIR__ . '/../template/cetak_atas.php';
 ?>
 <table class="tbl">
   <tr><th class="c" style="width:40px">No</th><th>Nama</th><th>Email</th><th class="c">Telepon</th><th>Jabatan</th></tr>
@@ -14,4 +14,4 @@ require __DIR__ . '/../templates/cetak_atas.php';
   <?php endforeach; if (!$rows): ?><tr><td colspan="5" class="kosong">Belum ada data guru.</td></tr><?php endif; ?>
 </table>
 <p>Jumlah guru: <b><?= count($rows) ?></b></p>
-<?php require __DIR__ . '/../templates/cetak_bawah.php'; ?>
+<?php require __DIR__ . '/../template/cetak_bawah.php'; ?>

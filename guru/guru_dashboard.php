@@ -21,4 +21,4 @@ require __DIR__ . '/../template/header.php';
   <?php endforeach; if (!$terbaru): ?><p class="empty">Belum ada hasil kuis.</p><?php endif; ?>
 </div>
 <p class="muted" style="margin-top:8px">Klik salah satu baris untuk memeriksa dan mengoreksi hasil kuis.</p>
-<?php require __DIR__ . '/../templates/footer.php'; ?>
+<?php require __DIR__ . '/../template/footer.php'; ?>

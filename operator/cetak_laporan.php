@@ -18,7 +18,7 @@ foreach ($st->fetchAll() as $r) $per[$r['murid_id']][] = $r;
 
 $judulCetak = 'Laporan Hasil Belajar';
 $subCetak = $mid ? 'Raport Murid' : ($kelas ? 'Kelas ' . $kelas : 'Semua Kelas');
-require __DIR__ . '/../templates/cetak_atas.php';
+require __DIR__ . '/../template/cetak_atas.php';
 foreach ($per as $rows): $m = $rows[0];
     $rata = (int) round(array_sum(array_column($rows, 'nilai')) / count($rows));
 ?>
@@ -40,4 +40,4 @@ foreach ($per as $rows): $m = $rows[0];
   <div class="ttd"><div>Guru Kelas<div class="garis">(...........................)</div></div><div>Operator<div class="garis"><?= e($USER['nama']) ?></div></div></div>
 </section>
 <?php endforeach; if (!$per): ?><p class="kosong">Belum ada hasil belajar untuk dicetak.</p><?php endif; ?>
-<?php require __DIR__ . '/../templates/cetak_bawah.php'; ?>
+<?php require __DIR__ . '/../template/cetak_bawah.php'; ?>

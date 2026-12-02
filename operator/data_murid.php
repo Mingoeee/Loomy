@@ -14,7 +14,7 @@ $st = $pdo->prepare("SELECT COUNT(*) FROM murid $where"); $st->execute($par); $t
 [$page, $off, $max] = paginasi($total, 8);
 $st = $pdo->prepare("SELECT * FROM murid $where ORDER BY id LIMIT 8 OFFSET $off"); $st->execute($par); $rows = $st->fetchAll();
 $role = 'operator'; $judul = 'Data Murid'; $menu = 'data_murid';
-require __DIR__ . '/../templates/header.php';
+require __DIR__ . '/../template/header.php';
 ?>
 <form class="toolbar" method="get">
   <div class="search"><input type="search" name="q" value="<?= e($q) ?>" placeholder="Cari Nama Murid" aria-label="Cari nama murid"><?= ikon_cari() ?></div>
@@ -33,4 +33,4 @@ require __DIR__ . '/../templates/header.php';
   <?php endforeach; if (!$rows): ?><div class="empty">Belum ada data murid.</div><?php endif; ?>
 </div>
 <?= pager($page, $max) ?>
-<?php require __DIR__ . '/../templates/footer.php'; ?>
+<?php require __DIR__ . '/../template/footer.php'; ?>

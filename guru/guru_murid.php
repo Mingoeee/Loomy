@@ -25,4 +25,4 @@ require __DIR__ . '/../template/header.php';
   <?php endforeach; if (!$rows): ?><div class="empty">Belum ada data murid.</div><?php endif; ?>
 </div>
 <?= pager($page, $max) ?>
-<?php require __DIR__ . '/../templates/footer.php'; ?>
+<?php require __DIR__ . '/../template/footer.php'; ?>

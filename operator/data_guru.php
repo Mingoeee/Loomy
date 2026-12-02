@@ -12,7 +12,7 @@ $st = $pdo->prepare("SELECT COUNT(*) FROM users WHERE role='guru' AND (nama LIKE
 [$page, $off, $max] = paginasi($total, 8);
 $st = $pdo->prepare("SELECT * FROM users WHERE role='guru' AND (nama LIKE ? OR email LIKE ?) ORDER BY id LIMIT 8 OFFSET $off"); $st->execute(["%$q%", "%$q%"]); $rows = $st->fetchAll();
 $role = 'operator'; $judul = 'Data Guru'; $menu = 'data_guru';
-require __DIR__ . '/../templates/header.php';
+require __DIR__ . '/../template/header.php';
 ?>
 <form class="toolbar" method="get">
   <div class="search"><input type="search" name="q" value="<?= e($q) ?>" placeholder="Cari Nama / Email Guru" aria-label="Cari guru"><?= ikon_cari() ?></div>
@@ -27,4 +27,4 @@ require __DIR__ . '/../templates/header.php';
   <?php endforeach; if (!$rows): ?><div class="empty">Belum ada data guru.</div><?php endif; ?>
 </div>
 <?= pager($page, $max) ?>
-<?php require __DIR__ . '/../templates/footer.php'; ?>
+<?php require __DIR__ . '/../template/footer.php'; ?>
