@@ -133,8 +133,8 @@
     </svg>
   </button>
 
-  <!-- Tombol kembali -->
-  <button class="round-btn" id="btnBack" aria-label="Kembali ke A">
+  <!-- Tombol kembali ke menu Materi Huruf -->
+  <button class="round-btn" id="btnBack" aria-label="Kembali ke menu Materi Huruf">
     <svg viewBox="0 0 64 64" fill="#fff">
       <path d="M26 10 4 30l22 20V38c14 0 24 3 32 16 0-18-8-30-32-32z"/>
     </svg>
@@ -304,7 +304,13 @@ function updateSoundBtn() {
 
 $('btnNext').onclick = () => go(1);
 $('btnPrev').onclick = () => go(-1);
-$('btnBack').onclick = () => { idx = 0; render(); if (soundOn) speak(); };
+
+// Kembali ke materi.php, langsung buka layar "Materi Huruf"
+$('btnBack').onclick = () => {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  window.location.href = 'materi.php#huruf';
+};
+
 $('btnSound').onclick = () => {
   soundOn = !soundOn;
   updateSoundBtn();

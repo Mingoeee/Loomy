@@ -120,8 +120,8 @@
     </svg>
   </button>
 
-  <!-- Tombol kembali: pulang ke sub-menu Materi -->
-  <button class="round-btn" id="btnBack" aria-label="Kembali ke menu Materi">
+  <!-- Tombol kembali: pulang ke menu Materi Angka -->
+  <button class="round-btn" id="btnBack" aria-label="Kembali ke menu Materi Angka">
     <svg viewBox="0 0 64 64" fill="#fff">
       <path d="M26 10 4 30l22 20V38c14 0 24 3 32 16 0-18-8-30-32-32z"/>
     </svg>
@@ -318,10 +318,10 @@ function updateSoundBtn() {
 $('btnNext').onclick = () => go(1);
 $('btnPrev').onclick = () => go(-1);
 
-// Tombol kembali -> ke menu, langsung buka sub-menu "Mau belajar apa?"
+// Tombol kembali -> materi.php, langsung buka layar "Materi Angka"
 $('btnBack').onclick = () => {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
-  window.location.href = 'menu.php#materi';
+  window.location.href = 'materi.php#angka';
 };
 
 $('btnSound').onclick = () => {

@@ -126,7 +126,8 @@
     </svg>
   </button>
 
-  <button class="round-btn" id="btnBack" aria-label="Kembali ke slide pertama">
+  <!-- Tombol kembali ke halaman pilihan materi (materi.php) -->
+  <button class="round-btn" id="btnBack" aria-label="Kembali ke menu Materi">
     <svg viewBox="0 0 64 64" fill="#fff">
       <path d="M26 10 4 30l22 20V38c14 0 24 3 32 16 0-18-8-30-32-32z"/>
     </svg>
@@ -232,7 +233,12 @@ function goTo(n) {
 /* ================= Tombol ================= */
 $('btnNext').onclick = () => goTo(cur + 1);
 $('btnPrev').onclick = () => goTo(cur - 1);
-$('btnBack').onclick = () => goTo(0);
+
+// Kembali ke materi.php (layar "Mau belajar apa?")
+$('btnBack').onclick = () => {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  window.location.href = 'materi.php';
+};
 
 function updateSoundBtn() {
   $('waves').style.display     = soundOn ? '' : 'none';

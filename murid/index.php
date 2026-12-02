@@ -292,9 +292,9 @@
     }
 
     /* =====================================================
-       7. TOMBOL LOGIN ADMIN / GURU (pojok kiri atas)
+       7. TOMBOL LOGIN OPERATOR / GURU (pojok kiri atas)
        Hanya ikon. Saat diklik, pindah ke halaman login
-       (halaman login dibuat terpisah nanti).
+       di folder auth (satu tingkat di atas folder murid).
        ===================================================== */
     .btn-login {
       position: absolute;
@@ -403,9 +403,10 @@
 
       <button class="btn-start" id="btn-start">Start</button>
 
-      <!-- tombol login admin/guru di pojok kiri atas (hanya ikon).
-           Ganti "login.html" dengan nama halaman login kamu nanti. -->
-      <a class="btn-login" href="auth/login.php" aria-label="Login admin atau guru" title="Login admin / guru">
+      <!-- tombol login operator/guru di pojok kiri atas (hanya ikon).
+           File ini ada di folder murid/, sedangkan halaman login ada di folder auth/,
+           jadi alamatnya naik satu folder dulu: ../auth/login.php -->
+      <a class="btn-login" href="../auth/login.php" aria-label="Login operator atau guru" title="Login operator / guru">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="8" r="4.2" fill="#000"/>
           <path d="M3.5 21c0-4.7 3.8-7.5 8.5-7.5s8.5 2.8 8.5 7.5z" fill="#000"/>

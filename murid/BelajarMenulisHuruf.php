@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Belajar Menulis Angka 0-30</title>
+<title>Belajar Menulis Huruf A-Z</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
-    background: #e8f6ff;
+    background: #fdf0bf;
     display: flex; align-items: center; justify-content: center;
     font-family: 'Fredoka', 'Arial Rounded MT Bold', sans-serif;
     overflow: hidden;
@@ -29,7 +29,7 @@
     position: absolute; top: 5.8%; right: 5%;
     width: 8.8%; aspect-ratio: 1;
     border: none; border-radius: 50%;
-    background: #1fb455;
+    background: #8fd3f7;
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; transition: transform .12s; text-decoration: none;
   }
@@ -53,23 +53,12 @@
     left: 19.4%; top: 25.4%;
     width: 61.4%;
     aspect-ratio: 730 / 490;
-    container-type: size;
   }
   .card > svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
   .content {
     position: absolute;
-    left: 8%; right: 8%; top: 8cqw; bottom: 4.5cqw;      /* jarak aman dari border */
-    display: grid; grid-template-rows: 1fr 12cqw;
-    grid-template-columns: minmax(0, 1fr);   /* kolom tidak boleh melebar karena nama panjang */
-  }
-  #letter { min-height: 0; }
-  .word { min-width: 0; }
-  .word span { white-space: nowrap; }
-  .word {
-    display: flex; align-items: flex-start; justify-content: center;
-    font-family: 'Poppins', sans-serif; font-weight: 600;
-    font-size: 10cqw; line-height: 1; color: #1c2a4f; white-space: nowrap;
+    left: 4.5%; right: 4.5%; top: 3%; bottom: 3%;
   }
   #letter {
     width: 100%; height: 100%; display: block; overflow: visible;
@@ -80,15 +69,15 @@
   /* efek "membal" kecil saat huruf selesai diisi */
   #letter.done { animation: pop .55s ease; }
   @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
-  #btnClear { right: 15.3%; background: #2b52d8; }
+  #btnClear { right: 15.3%; }
 </style>
 </head>
 <body>
 
 <div class="stage">
 
-  <!-- Tombol kembali ke halaman flashcard -->
-  <a class="round-btn" id="btnBack" href="BelajarHuruf.html" aria-label="Kembali">
+  <!-- Tombol kembali ke menu Materi Huruf -->
+  <a class="round-btn" id="btnBack" href="materi.php#huruf" aria-label="Kembali ke menu Materi Huruf">
     <svg viewBox="0 0 64 64" fill="#fff">
       <path d="M26 10 4 30l22 20V38c14 0 24 3 32 16 0-18-8-30-32-32z"/>
     </svg>
@@ -105,7 +94,7 @@
   <!-- Panah kiri -->
   <button class="arrow-btn" id="btnPrev" aria-label="Sebelumnya">
     <svg viewBox="0 0 120 140">
-      <path d="M2 68 Q0 62 6 59 L108 2 Q122 -2 120 12 L88 68 L120 128 Q122 142 108 138 L6 77 Q2 74 2 68Z" fill="#f8c91a"/>
+      <path d="M2 68 Q0 62 6 59 L108 2 Q122 -2 120 12 L88 68 L120 128 Q122 142 108 138 L6 77 Q2 74 2 68Z" fill="#86bf3f"/>
     </svg>
   </button>
 
@@ -113,48 +102,80 @@
   <div class="card">
     <svg class="bg" id="cardBg" viewBox="0 0 730 490" preserveAspectRatio="none"></svg>
     <div class="content">
-      <svg id="letter" viewBox="-8 -2 116 140"></svg>
-      <div class="word" id="word"><span></span></div>
+      <svg id="letter" viewBox="-8 -10 116 152"></svg>
     </div>
   </div>
 
   <!-- Panah kanan -->
   <button class="arrow-btn" id="btnNext" aria-label="Berikutnya">
     <svg viewBox="0 0 120 140" style="transform:scaleX(-1)">
-      <path d="M2 68 Q0 62 6 59 L108 2 Q122 -2 120 12 L88 68 L120 128 Q122 142 108 138 L6 77 Q2 74 2 68Z" fill="#f8c91a"/>
+      <path d="M2 68 Q0 62 6 59 L108 2 Q122 -2 120 12 L88 68 L120 128 Q122 142 108 138 L6 77 Q2 74 2 68Z" fill="#86bf3f"/>
     </svg>
   </button>
 </div>
 
 <script>
-/* ================= DATA GORESAN ANGKA 0-9 =================
-   Setiap angka = daftar goresan (urut 1, 2, ...).
-   d : jalur garis tengah (SVG path) pada kotak 100 x 130 */
-const DIGITS = {
-  0: [ { d: "M46 12 C12 12 12 118 50 118 C88 118 88 12 56 12" } ],
-  1: [ { d: "M28 40 L52 12 V118" } ],
-  2: [ { d: "M20 36 C20 8 80 8 80 38 C80 60 40 90 18 118 H84" } ],
-  3: [ { d: "M20 28 C25 4 78 6 78 34 C78 56 54 62 40 62 C60 62 84 70 84 92 C84 124 28 126 16 98" } ],
-  4: [ { d: "M62 12 L14 88 H90" },
-       { d: "M62 12 V118" } ],
-  5: [ { d: "M28 12 V60 C55 46 86 62 82 92 C78 124 30 126 16 102" },
-       { d: "M28 12 H76" } ],
-  6: [ { d: "M74 16 C40 10 16 50 16 86 C16 130 84 130 84 90 C84 52 22 56 17 90" } ],
-  7: [ { d: "M18 12 H82 L38 118" } ],
-  8: [ { d: "M46 12 C20 12 20 60 50 66 C84 72 84 118 50 118 C16 118 16 72 50 66 C80 60 80 12 56 12" } ],
-  9: [ { d: "M82 44 C82 8 18 8 18 44 C18 80 82 80 82 44 C82 90 70 118 36 116" } ],
+/* ================= DATA GORESAN HURUF A-Z =================
+   Setiap huruf = daftar goresan, urut sesuai nomor 1, 2, 3 ...
+   d   : jalur garis tengah (SVG path) pada kotak 100 x 130 */
+const LETTERS = {
+  A: [ { d: "M50 12 L14 118" },
+       { d: "M50 12 L86 118" },
+       { d: "M30 82 H70" } ],
+  B: [ { d: "M22 12 V118" },
+       { d: "M22 12 H52 C82 12 82 62 52 62 H22" },
+       { d: "M22 62 H56 C90 62 90 118 56 118 H22" } ],
+  C: [ { d: "M82 30 C70 6 18 6 18 65 C18 124 70 124 82 100" } ],
+  D: [ { d: "M22 12 V118" },
+       { d: "M22 12 H45 C98 12 98 118 45 118 H22" } ],
+  E: [ { d: "M25 12 V118" },
+       { d: "M25 12 H80" },
+       { d: "M25 65 H70" },
+       { d: "M25 118 H80" } ],
+  F: [ { d: "M25 12 V118" },
+       { d: "M25 12 H80" },
+       { d: "M25 65 H70" } ],
+  G: [ { d: "M82 30 C70 6 18 6 18 65 C18 124 82 124 82 82 H52" } ],
+  H: [ { d: "M22 12 V118" },
+       { d: "M78 12 V118" },
+       { d: "M22 65 H78" } ],
+  I: [ { d: "M50 12 V118" },
+       { d: "M30 12 H70" },
+       { d: "M30 118 H70" } ],
+  J: [ { d: "M65 12 V85 C65 125 20 125 18 88" } ],
+  K: [ { d: "M22 12 V118" },
+       { d: "M78 12 L22 66" },
+       { d: "M22 66 L80 118" } ],
+  L: [ { d: "M25 12 V118 H80" } ],
+  M: [ { d: "M15 118 V12" },
+       { d: "M15 12 L50 80 L85 12" },
+       { d: "M85 12 V118" } ],
+  N: [ { d: "M20 118 V12" },
+       { d: "M20 12 L80 118" },
+       { d: "M80 118 V12" } ],
+  O: [ { d: "M46 12 C14 12 14 118 50 118 C86 118 86 12 58 12" } ],
+  P: [ { d: "M22 12 V118" },
+       { d: "M22 12 H52 C88 12 88 68 52 68 H22" } ],
+  Q: [ { d: "M46 12 C14 12 14 118 50 118 C86 118 86 12 58 12" },
+       { d: "M60 90 L88 124" } ],
+  R: [ { d: "M22 12 V118" },
+       { d: "M22 12 H52 C88 12 88 66 52 66 H22" },
+       { d: "M50 66 L82 118" } ],
+  S: [ { d: "M80 30 C75 6 20 8 22 38 C24 62 78 62 78 90 C78 124 22 126 18 96" } ],
+  T: [ { d: "M15 12 H85" },
+       { d: "M50 12 V118" } ],
+  U: [ { d: "M20 12 V80 C20 130 80 130 80 80 V12" } ],
+  V: [ { d: "M15 12 L50 118" },
+       { d: "M85 12 L50 118" } ],
+  W: [ { d: "M8 12 L28 118 L50 40 L72 118 L92 12" } ],
+  X: [ { d: "M18 12 L82 118" },
+       { d: "M82 12 L18 118" } ],
+  Y: [ { d: "M15 12 L50 65" },
+       { d: "M85 12 L50 65" },
+       { d: "M50 65 V118" } ],
+  Z: [ { d: "M18 12 H82 L18 118 H82" } ],
 };
-const NUMS = Array.from({ length: 31 }, (_, i) => i);   // 0, 1, 2, ... 30
-
-const SATUAN = ["Nol", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan"];
-function namaAngka(n) {
-  if (n < 10)  return SATUAN[n];
-  if (n === 10) return "Sepuluh";
-  if (n === 11) return "Sebelas";
-  if (n < 20)  return SATUAN[n - 10] + " Belas";
-  if (n < 30)  return "Dua Puluh" + (n % 10 ? " " + SATUAN[n % 10] : "");
-  return "Tiga Puluh";
-}
+const KEYS = Object.keys(LETTERS);   // ["A","B",...,"Z"]
 
 /* ================= Border bergelombang (sama dengan flashcard) ================= */
 (function drawCard() {
@@ -167,7 +188,7 @@ function namaAngka(n) {
     p.appendChild(e); return e;
   };
 
-  const dark = '#2b52d8', inset = 13, r = 14, step = 25;
+  const dark = '#b3262c', inset = 13, r = 14, step = 25;
   el('rect', { x: inset, y: inset, width: W - inset*2, height: H - inset*2, fill: dark });
   const nx = Math.round((W - inset*2) / step), ny = Math.round((H - inset*2) / step);
   for (let i = 0; i <= nx; i++) {
@@ -181,10 +202,10 @@ function namaAngka(n) {
     el('circle', { cx: W - inset, cy: y, r, fill: dark });
   }
 
-  el('rect', { x: 24, y: 24, width: W - 48, height: H - 48, rx: 4, fill: '#4a73ee' });
-  el('rect', { x: 33, y: 33, width: W - 66, height: H - 66, rx: 2, fill: '#dbe8fb' });
+  el('rect', { x: 24, y: 24, width: W - 48, height: H - 48, rx: 4, fill: '#dd6a6c' });
+  el('rect', { x: 33, y: 33, width: W - 66, height: H - 66, rx: 2, fill: '#fdeef1' });
 
-  const pink = '#4a6cf2';
+  const pink = '#ec5a93';
   const marks = (tx, ty, rot) => {
     const g = el('g', { transform: `translate(${tx} ${ty}) rotate(${rot})`, stroke: pink,
                         'stroke-width': 9, 'stroke-linecap': 'round' });
@@ -196,7 +217,7 @@ function namaAngka(n) {
   marks(655, 418, 18);
 })();
 
-/* ================= Gambar angka + isian merah otomatis ================= */
+/* ================= Gambar huruf + isian merah otomatis ================= */
 const NS = 'http://www.w3.org/2000/svg';
 const PEN_COLOR = '#e8141c';          // warna isian: merah
 const letterSvg = document.getElementById('letter');
@@ -210,17 +231,8 @@ function mk(name, attrs, parent) {
   return e;
 }
 
-// nama angka: otomatis dikecilkan kalau terlalu panjang (mis. "Dua Puluh Sembilan")
-function fitWord() {
-  const w = document.getElementById('word'), sp = w.firstElementChild;
-  w.style.fontSize = '';
-  const avail = w.clientWidth, need = sp.getBoundingClientRect().width;
-  if (need > avail) w.style.fontSize = `calc(10cqw * ${(avail / need * 0.95).toFixed(3)})`;
-}
-
 function renderLetter() {
-  const num = NUMS[idx];
-  document.getElementById('word').firstElementChild.textContent = namaAngka(num);
+  const data = LETTERS[KEYS[idx]];
   letterSvg.innerHTML = '';
   letterSvg.classList.remove('done');
 
@@ -230,47 +242,28 @@ function renderLetter() {
                                 refX: 7, refY: 5.5, orient: 'auto' }, defs);
   mk('path', { d: 'M0 0 L11 5.5 L0 11 Z', fill: '#111' }, marker);
 
-  // susun digit berdampingan (angka 10-30 = 2 digit), jarak diukur dari lebar tiap digit
-  const GAP = 28;
-  const data = [];                       // semua goresan: { d, ox }
-  let cursor = null, left = 0, right = 0;
-  String(num).split('').forEach((dg, i) => {
-    const g = mk('g', {}, letterSvg);
-    DIGITS[dg].forEach(s => mk('path', { d: s.d, fill: 'none' }, g));
-    const bb = g.getBBox(); g.remove();
-    const ox = (cursor === null) ? 0 : cursor + GAP - bb.x;
-    if (cursor === null) left = bb.x;
-    cursor = ox + bb.x + bb.width; right = cursor;
-    DIGITS[dg].forEach(s => data.push({ d: s.d, ox }));
-  });
-  // bingkai pandang: tinggi tetap (ukuran angka selalu sama), posisi dipusatkan
-  const vbW = Math.max(116, right - left + 24), cx = (left + right) / 2;
-  letterSvg.setAttribute('viewBox', `${cx - vbW / 2} -2 ${vbW} 140`);
-
   const base = { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
-  const tr = s => ({ transform: `translate(${s.ox} 0)` });
 
   // 1) garis tepi hitam  2) isi putih  3) garis putus-putus + panah
-  data.forEach(s => mk('path', { ...base, ...tr(s), d: s.d, stroke: '#111', 'stroke-width': 17 }, letterSvg));
-  data.forEach(s => mk('path', { ...base, ...tr(s), d: s.d, stroke: '#fff', 'stroke-width': 14 }, letterSvg));
-  data.forEach(s => mk('path', { fill: 'none', ...tr(s), d: s.d, stroke: '#111', 'stroke-width': 1.4,
+  data.forEach(s => mk('path', { ...base, d: s.d, stroke: '#111', 'stroke-width': 18 }, letterSvg));
+  data.forEach(s => mk('path', { ...base, d: s.d, stroke: '#fff', 'stroke-width': 15 }, letterSvg));
+  data.forEach(s => mk('path', { fill: 'none', d: s.d, stroke: '#111', 'stroke-width': 1.4,
                                  'stroke-dasharray': '4 3.2', 'marker-end': 'url(#ah)' }, letterSvg));
 
   // 4) lapisan merah (isian) per goresan, awalnya tersembunyi
   S = data.map(s => {
-    const el = mk('path', { ...base, ...tr(s), d: s.d, stroke: PEN_COLOR, 'stroke-width': 14 }, letterSvg);
+    const el = mk('path', { ...base, d: s.d, stroke: PEN_COLOR, 'stroke-width': 15 }, letterSvg);
     const len = el.getTotalLength();
     const N = Math.max(2, Math.round(len));       // ~1 titik per satuan
     const step = len / N;
     const pts = [];
     for (let i = 0; i <= N; i++) {
       const p = el.getPointAtLength(i * step);
-      pts.push({ x: p.x + s.ox, y: p.y });         // koordinat sudah termasuk geseran digit
+      pts.push({ x: p.x, y: p.y });
     }
     el.style.display = 'none';
     return { el, len, N, step, pts, i: 0, done: false };
   });
-  fitWord();
 }
 
 // tampilkan isian merah dari awal goresan sampai posisi terakhir
@@ -354,7 +347,7 @@ letterSvg.addEventListener('pointercancel', endDrag);
 
 /* ================= Navigasi ================= */
 function go(n) {
-  idx = (idx + n + NUMS.length) % NUMS.length;
+  idx = (idx + n + KEYS.length) % KEYS.length;
   drag = null;
   renderLetter();
 }
@@ -368,7 +361,6 @@ document.addEventListener('keydown', e => {
 });
 
 renderLetter();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWord);
 </script>
 </body>
 </html>

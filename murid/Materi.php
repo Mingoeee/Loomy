@@ -173,12 +173,12 @@
         <span class="label">Huruf</span>
       </button>
 
-      <button class="card" data-go="angka.php">
+      <button class="card" data-go="angka">
         <span class="icon" aria-hidden="true"><img src="gambar/angka.png" alt="" onerror="this.replaceWith('🔢')"></span>
         <span class="label">Angka</span>
       </button>
 
-      <button class="card" data-go="warna.html">
+      <button class="card" data-go="BelajarWarna.php">
         <span class="icon" aria-hidden="true"><img src="gambar/warna.png" alt="" onerror="this.replaceWith('🎨')"></span>
         <span class="label">Warna</span>
       </button>
@@ -193,12 +193,13 @@
     <h1>Materi Huruf</h1>
 
     <div class="cards dua">
-      <button class="card" data-go="huruf.php">
+      <!-- Mengenal Huruf -> membuka BelajarHuruf.php (kartu alfabet A-Z) -->
+      <button class="card" data-go="BelajarHuruf.php">
         <span class="icon" aria-hidden="true"><img src="gambar/mengenal huruf.png" alt="" onerror="this.replaceWith('🔤')"></span>
         <span class="label">Mengenal Huruf</span>
       </button>
 
-      <button class="card" data-go="menulis.php">
+      <button class="card" data-go="BelajarMenulisHuruf.php">
         <span class="icon" aria-hidden="true"><img src="gambar/menulis angka.png" alt="" onerror="this.replaceWith('✏️')"></span>
         <span class="label">Menulis Huruf</span>
       </button>
@@ -206,6 +207,28 @@
 
     <!-- Kembali ke sub-menu Materi -->
     <button class="kembali" id="kembali-huruf">Kembali</button>
+  </main>
+
+  <!-- ===== LAYAR 3: Materi Angka ===== -->
+  <main id="angka" class="screen">
+    <h1>Materi Angka</h1>
+
+    <div class="cards dua">
+      <!-- Mengenal Angka -> membuka BelajarAngka.php (kartu angka 1-30) -->
+      <button class="card" data-go="BelajarAngka.php">
+        <span class="icon" aria-hidden="true"><img src="gambar/mengenal angka.png" alt="" onerror="this.replaceWith('🔢')"></span>
+        <span class="label">Mengenal Angka</span>
+      </button>
+
+      <!-- Menulis Angka -> membuka BelajarMenulisAngka.php (menulis angka 0-30) -->
+      <button class="card" data-go="BelajarMenulisAngka.php">
+        <span class="icon" aria-hidden="true"><img src="gambar/menulis angka.png" alt="" onerror="this.replaceWith('✏️')"></span>
+        <span class="label">Menulis Angka</span>
+      </button>
+    </div>
+
+    <!-- Kembali ke sub-menu Materi -->
+    <button class="kembali" id="kembali-angka">Kembali</button>
   </main>
 
 </div>
@@ -236,8 +259,8 @@
       var tujuan = kartu.dataset.go;
       bicara(nama);
 
-      if (tujuan === 'huruf') {
-        tampilkan('huruf');            // layar Materi Huruf (masih di halaman ini)
+      if (tujuan === 'huruf' || tujuan === 'angka') {
+        tampilkan(tujuan);             // layar Materi Huruf / Materi Angka (masih di halaman ini)
       } else {
         // tunggu sebentar supaya suaranya sempat terdengar
         setTimeout(function () { window.location.href = tujuan; }, 600);
@@ -254,8 +277,15 @@
     tampilkan('materi');
   });
 
-  // materi.php#huruf -> langsung buka layar Materi Huruf (dipakai tombol kembali halaman huruf)
+  // Kembali dari Materi Angka -> pilihan materi
+  document.getElementById('kembali-angka').addEventListener('click', function () {
+    tampilkan('materi');
+  });
+
+  // materi.php#huruf / materi.php#angka -> langsung buka layar Materi Huruf / Materi Angka
+  // (dipakai tombol kembali di halaman Belajar Huruf, Menulis Huruf, Angka, dan Menulis Angka)
   if (location.hash === '#huruf') tampilkan('huruf');
+  if (location.hash === '#angka') tampilkan('angka');
 </script>
 </body>
 </html>

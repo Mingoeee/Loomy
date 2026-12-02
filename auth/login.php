@@ -55,7 +55,8 @@ if (is_post()) {
       <?php if ($err): ?><p class="form-err" role="alert" style="margin-top:18px"><?= e($err) ?></p><?php endif; ?>
       <button class="btn" type="submit" style="width:100%">Masuk</button>
     </form>
-    <a class="login-back" href="<?= e(url('index.php')) ?>">Kembali ke halaman utama</a>
+    <!-- Kembali ke halaman Start murid -->
+    <a class="login-back" href="<?= e(url('murid/index.php')) ?>">Kembali ke halaman utama</a>
     <small>&copy; <?= date('Y') ?> Loomy</small>
   </section>
 </div>
