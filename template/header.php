@@ -11,7 +11,7 @@ $MENU = [
     'operator' => [['dashboard', 'Dashboard', 'operator_dashboard.php'], ['data_murid', 'Data Murid', 'data_murid.php'], ['data_guru', 'Data Guru', 'data_guru.php'], ['jadwal', 'Jadwal', 'jadwal.php'], ['materi', 'Materi', 'materi.php'], ['kuis', 'Kuis', 'kuis.php'], ['laporan', 'Laporan', 'laporan.php']],
     'guru'     => [['dashboard', 'Dashboard', 'guru_dashboard.php'], ['murid', 'Data Murid', 'guru_murid.php'], ['jadwal', 'Jadwal', 'guru_jadwal.php'], ['materi', 'Materi', 'guru_materi.php'], ['laporan', 'Laporan', 'guru_laporan.php']],
 ];
-$logo = '<img src="' . e(aset('images/logo-loomy.svg')) . '" alt="Loomy">';
+$logo = '<img src="' . e(aset('images/LOOMY.png')) . '" alt="Loomy">';
 ?>
 <!DOCTYPE html>
 <html lang="id" data-size="<?= e($ukuran) ?>" data-theme="<?= e($tema) ?>">

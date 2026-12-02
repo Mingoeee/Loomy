@@ -33,7 +33,7 @@ if ($row && is_post()) {
 <body>
 <div class="login">
   <section class="login-l">
-    <img src="<?= e(aset('images/logo-loomy.svg')) ?>" alt="Loomy">
+    <img src="<?= e(aset('images/LOOMY.png')) ?>" alt="Loomy">
     <h1>Password Baru</h1>
     <p>Buat password baru yang kuat dan belum pernah dipakai di situs lain.</p>
   </section>

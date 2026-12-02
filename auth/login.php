@@ -38,7 +38,7 @@ if (is_post()) {
 <body>
 <div class="login">
   <section class="login-l">
-    <img src="<?= e(aset('images/logo-loomy.svg')) ?>" alt="Loomy">
+    <img src="<?= e(aset('images/LOOMY.png')) ?>" alt="Loomy">
     <h1>Selamat Datang</h1>
     <p>Masuk ke dashboard untuk mengakses modul pembelajaran, memantau aktivitas kelas, dan mengelola data sekolah dengan lebih praktis.</p>
   </section>

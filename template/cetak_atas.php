@@ -9,6 +9,6 @@
 </head>
 <body>
 <div class="bar no-print"><button type="button" id="btnCetak">🖨 Cetak</button><button type="button" id="btnTutup">Tutup</button></div>
-<div class="kop"><img src="<?= e(aset('images/logo-loomy.svg')) ?>" alt=""><div><h1><?= e(SEKOLAH) ?></h1><p><?= e(ALAMAT_SEKOLAH) ?></p></div></div>
+<div class="kop"><img src="<?= e(aset('images/LOOMY.png')) ?>" alt=""><div><h1><?= e(SEKOLAH) ?></h1><p><?= e(ALAMAT_SEKOLAH) ?></p></div></div>
 <h2 class="jc"><?= e($judulCetak) ?></h2>
 <p class="sub"><?= e($subCetak) ?></p>

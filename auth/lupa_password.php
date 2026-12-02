@@ -37,7 +37,7 @@ if (is_post()) {
 <body>
 <div class="login">
   <section class="login-l">
-    <img src="<?= e(aset('images/logo-loomy.svg')) ?>" alt="Loomy">
+    <img src="<?= e(aset('images/LOOMY.png')) ?>" alt="Loomy">
     <h1>Lupa Password?</h1>
     <p>Masukkan email akun Anda. Kami akan mengirim tautan verifikasi untuk membuat password baru.</p>
   </section>
