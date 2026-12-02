@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
 
-  /* ===== Font Marykate (sama seperti menu_loomy.html) ===== */
+  /* ===== Font Marykate (sama seperti menu.php) ===== */
   @font-face {
     font-family: 'Marykate';
     src: url('fonts/marykate.ttf') format('truetype'),
@@ -409,9 +409,15 @@
     tampilSoal();
   }
 
-  // Tombol-tombol
-  $('kembali').addEventListener('click', function () { window.location.href = 'menu_loomy.html'; });
-  $('menu').addEventListener('click', function () { window.location.href = 'menu_loomy.html'; });
+  // Tombol-tombol: Kembali -> menu (Pilih Kategori)
+  $('kembali').addEventListener('click', function () {
+    try { speechSynthesis.cancel(); } catch (e) { /* abaikan */ }
+    window.location.href = 'menu.php';
+  });
+  $('menu').addEventListener('click', function () {
+    try { speechSynthesis.cancel(); } catch (e) { /* abaikan */ }
+    window.location.href = 'menu.php';
+  });
   $('ulang').addEventListener('click', mulai);
 
   mulai();

@@ -178,7 +178,7 @@
         <span class="label">Materi</span>
       </button>
 
-      <button class="card" data-go="kuis.html">
+      <button class="card" data-go="kuis.php">
         <span class="icon" aria-hidden="true"><img src="gambar/kuis.png" alt="" onerror="this.replaceWith('❓')"></span>
         <span class="label">Kuis</span>
       </button>
@@ -215,7 +215,7 @@
 
   // Tombol Kembali -> layar Start
   document.getElementById('kembali-start').addEventListener('click', function () {
-    window.location.href = '../index.php';
+    window.location.href = 'index.php';
   });
 </script>
 </body>

@@ -97,7 +97,10 @@
   }
 
   /* Susunan 2 kartu besar, dipakai di layar Materi Huruf */
-  .cards.dua { width: 70cqw; gap: 20cqw; }
+  .cards.dua { width: 60cqw; gap: 6cqw; }
+
+/* tulisan di dalam dua kotak dikecilkan */
+.cards.dua .label { font-size: 4.4cqh; }
 
   .card {
     flex: 1;
@@ -195,12 +198,12 @@
     <div class="cards dua">
       <!-- Mengenal Huruf -> membuka BelajarHuruf.php (kartu alfabet A-Z) -->
       <button class="card" data-go="BelajarHuruf.php">
-        <span class="icon" aria-hidden="true"><img src="gambar/mengenal huruf.png" alt="" onerror="this.replaceWith('🔤')"></span>
+        <span class="icon" aria-hidden="true"><img src="gambar/mengenalhuruf.png" alt="" onerror="this.replaceWith('🔤')"></span>
         <span class="label">Mengenal Huruf</span>
       </button>
 
       <button class="card" data-go="BelajarMenulisHuruf.php">
-        <span class="icon" aria-hidden="true"><img src="gambar/menulis angka.png" alt="" onerror="this.replaceWith('✏️')"></span>
+        <span class="icon" aria-hidden="true"><img src="gambar/menulisangka.png" alt="" onerror="this.replaceWith('✏️')"></span>
         <span class="label">Menulis Huruf</span>
       </button>
     </div>
@@ -216,13 +219,13 @@
     <div class="cards dua">
       <!-- Mengenal Angka -> membuka BelajarAngka.php (kartu angka 1-30) -->
       <button class="card" data-go="BelajarAngka.php">
-        <span class="icon" aria-hidden="true"><img src="gambar/mengenal angka.png" alt="" onerror="this.replaceWith('🔢')"></span>
+        <span class="icon" aria-hidden="true"><img src="gambar/mengenalangka.png" alt="" onerror="this.replaceWith('🔢')"></span>
         <span class="label">Mengenal Angka</span>
       </button>
 
       <!-- Menulis Angka -> membuka BelajarMenulisAngka.php (menulis angka 0-30) -->
       <button class="card" data-go="BelajarMenulisAngka.php">
-        <span class="icon" aria-hidden="true"><img src="gambar/menulis angka.png" alt="" onerror="this.replaceWith('✏️')"></span>
+        <span class="icon" aria-hidden="true"><img src="gambar/menulisangka.png" alt="" onerror="this.replaceWith('✏️')"></span>
         <span class="label">Menulis Angka</span>
       </button>
     </div>
