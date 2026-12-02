@@ -13,7 +13,7 @@ $st = $pdo->prepare("SELECT COUNT(*) FROM jadwal $where"); $st->execute($par); $
 [$page, $off, $max] = paginasi($total, 8);
 $st = $pdo->prepare("SELECT * FROM jadwal $where ORDER BY tanggal, jam_mulai LIMIT 8 OFFSET $off"); $st->execute($par); $rows = $st->fetchAll();
 $role = 'guru'; $judul = 'Jadwal'; $menu = 'jadwal';
-require __DIR__ . '/../templates/header.php';
+require __DIR__ . '/../template/header.php';
 ?>
 <div class="info-bar"><span class="ic">!</span> Jadwal dikelola oleh Operator. Anda dapat melihat jadwal belajar dan kuis.</div>
 <form class="toolbar" method="get">

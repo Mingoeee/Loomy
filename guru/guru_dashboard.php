@@ -8,7 +8,7 @@ $jml = [
 ];
 $terbaru = $pdo->query('SELECT h.id,h.nilai,h.status_koreksi,m.nama FROM hasil_kuis h JOIN murid m ON m.id=h.murid_id ORDER BY h.dikerjakan_at DESC LIMIT 3')->fetchAll();
 $role = 'guru'; $judul = 'Dashboard'; $menu = 'dashboard';
-require __DIR__ . '/../templates/header.php';
+require __DIR__ . '/../template/header.php';
 ?>
 <h2 class="greet">Halo, <?= e($USER['nama']) ?></h2>
 <div class="stats">

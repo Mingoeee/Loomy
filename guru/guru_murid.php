@@ -8,7 +8,7 @@ $st = $pdo->prepare("SELECT COUNT(*) FROM murid $where"); $st->execute($par); $t
 [$page, $off, $max] = paginasi($total, 8);
 $st = $pdo->prepare("SELECT * FROM murid $where ORDER BY kelas, nama LIMIT 8 OFFSET $off"); $st->execute($par); $rows = $st->fetchAll();
 $role = 'guru'; $judul = 'Data Murid'; $menu = 'murid';
-require __DIR__ . '/../templates/header.php';
+require __DIR__ . '/../template/header.php';
 ?>
 <div class="info-bar"><span class="ic">!</span> Data murid dikelola oleh Operator. Anda dapat melihat daftar murid.</div>
 <form class="toolbar" method="get">

@@ -405,7 +405,7 @@
 
       <!-- tombol login admin/guru di pojok kiri atas (hanya ikon).
            Ganti "login.html" dengan nama halaman login kamu nanti. -->
-      <a class="btn-login" href="login.html" aria-label="Login admin atau guru" title="Login admin / guru">
+      <a class="btn-login" href="auth/login.php" aria-label="Login admin atau guru" title="Login admin / guru">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="8" r="4.2" fill="#000"/>
           <path d="M3.5 21c0-4.7 3.8-7.5 8.5-7.5s8.5 2.8 8.5 7.5z" fill="#000"/>

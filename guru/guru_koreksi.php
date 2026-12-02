@@ -18,7 +18,7 @@ if (is_post()) {
 }
 $st = $pdo->prepare('SELECT j.jawaban, j.benar, s.pertanyaan FROM jawaban_kuis j JOIN soal s ON s.id=j.soal_id WHERE j.hasil_id = ? ORDER BY j.id'); $st->execute([$id]); $rinci = $st->fetchAll();
 $role = 'guru'; $judul = 'Koreksi Kuis'; $menu = 'laporan';
-require __DIR__ . '/../templates/header.php';
+require __DIR__ . '/../template/header.php';
 ?>
 <div class="kform">
   <h3>Koreksi: <?= e($h['nama']) ?> <?= badge_koreksi($h['status_koreksi']) ?></h3>

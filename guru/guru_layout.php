@@ -11,7 +11,7 @@ if (is_post()) {
     redirect('guru/guru_layout.php');
 }
 $role = 'guru'; $judul = 'Pengaturan Layout'; $menu = 'layout';
-require __DIR__ . '/../templates/header.php';
+require __DIR__ . '/../template/header.php';
 ?>
 <form id="formLayout" method="post" class="layout-form">
   <?= csrf_field() ?>
