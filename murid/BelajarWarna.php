@@ -12,18 +12,19 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
-    background: #eef1f6;
+    background: var(--page-bg);   /* sisi gelap di kiri-kanan-atas-bawah, sama seperti materi.php */
     display: flex; align-items: center; justify-content: center;
     font-family: 'Fredoka', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
-    overflow: auto;
+    overflow: hidden;
     -webkit-tap-highlight-color: transparent;
     user-select: none; -webkit-user-select: none;
   }
 
+  /* Ukuran panggung disamakan dengan materi.php (menyesuaikan lebar DAN tinggi jendela) */
+  :root { --pad: 20px; --page-bg: #0f1115; }
   .stage {
     position: relative;
-    width: min(96vw, 960px, calc(96vh * 912 / 616));
-    width: min(96vw, 960px, calc(96dvh * 912 / 616));
+    width: min(calc(100vw - 2 * var(--pad)), calc((100vh - 2 * var(--pad)) * 1.6));
     aspect-ratio: 912 / 616;
     background: #daf3cb;
     border-radius: 6px;

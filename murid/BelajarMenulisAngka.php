@@ -11,17 +11,21 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
-    background: #e8f6ff;
+    background: var(--page-bg);   /* sisi gelap di kiri-kanan-atas-bawah, sama seperti materi.php */
     display: flex; align-items: center; justify-content: center;
     font-family: 'Fredoka', 'Arial Rounded MT Bold', sans-serif;
     overflow: hidden;
   }
 
   /* Area kerja: semua posisi memakai persen, jadi proporsi selalu sama */
+  /* Ukuran panggung disamakan dengan materi.php (menyesuaikan lebar DAN tinggi jendela) */
+  :root { --pad: 20px; --page-bg: #0f1115; --stage-bg: #e8f6ff; }
   .stage {
     position: relative;
-    width: min(96vw, calc(96vh * 1.6), 1080px);
+    width: min(calc(100vw - 2 * var(--pad)), calc((100vh - 2 * var(--pad)) * 1.6));
     aspect-ratio: 775 / 484;
+    background: var(--stage-bg);   /* kotak biru muda = area belajar */
+    overflow: hidden;
   }
 
   /* ===== Tombol kembali (bulat hijau, kanan atas) ===== */
