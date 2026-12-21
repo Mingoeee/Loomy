@@ -23,8 +23,17 @@ require __DIR__ . '/../template/header.php';
 </form>
 <div class="cards">
   <?php foreach ($rows as $m):
-    $aksi = '<a class="btn btn-ok sm" href="lihat_materi.php?id=' . (int) $m['id'] . '">Lihat</a>' .
-      '<div class="macts"><a class="btn btn-info sm" href="ubah_materi.php?id=' . (int) $m['id'] . '">Ubah</a>' . form_hapus($m['id'], 'Hapus materi ini?') . '</div>';
+    // Materi kategori "Huruf" -> buka halaman pilihan (Mengenal Huruf / Menulis Huruf)
+    // Kategori lain tetap memakai lihat_materi.php seperti sebelumnya
+    $lihat = (strcasecmp(trim($m['kategori']), 'Huruf') === 0)
+        ? 'lihat_huruf.php'
+        : 'lihat_materi.php?id=' . (int) $m['id'];
+    // Materi kategori "Huruf": Ubah -> atur isi tiap kartu huruf (huruf, nama objek, gambar)
+    $ubah = (strcasecmp(trim($m['kategori']), 'Huruf') === 0)
+        ? 'kelola_huruf.php?id=' . (int) $m['id']
+        : 'ubah_materi.php?id=' . (int) $m['id'];
+    $aksi = '<a class="btn btn-ok sm" href="' . $lihat . '">Lihat</a>' .
+      '<div class="macts"><a class="btn btn-info sm" href="' . $ubah . '">Ubah</a>' . form_hapus($m['id'], 'Hapus materi ini?') . '</div>';
     echo kartu_materi($m, $aksi);
   endforeach; if (!$rows): ?><div class="empty" style="grid-column:1/-1">Materi belum tersedia.</div><?php endif; ?>
 </div>

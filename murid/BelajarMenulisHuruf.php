@@ -364,6 +364,11 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft')  go(-1);
 });
 
+// Jika dibuka dari halaman operator (?dari=operator), tombol kembali pulang ke halaman operator
+if (new URLSearchParams(location.search).get('dari') === 'operator') {
+  document.getElementById('btnBack').href = '../operator/lihat_huruf.php';
+}
+
 renderLetter();
 </script>
 </body>

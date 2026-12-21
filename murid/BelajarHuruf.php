@@ -1,3 +1,9 @@
+<?php
+require_once __DIR__ . '/../config/koneksi.php';
+require_once __DIR__ . '/../config/huruf.php';
+try { $hurufData = huruf_ambil($pdo); }
+catch (Throwable $e) { $hurufData = array_map(fn($d) => ['huruf' => $d['huruf'], 'word' => $d['kata'], 'img' => $d['gambar']], huruf_default()); }
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -180,37 +186,9 @@
 </div>
 
 <script>
-/* ================= DATA A-Z =================
-   Isi `img` dengan path foto, contoh: "gambar/apel.jpeg"
-   Kosongkan ("") untuk menampilkan frame kosong. */
-const data = [
-  { word: "Apel",     img: "gambar/apel.jpeg" },
-  { word: "Bola",     img: "gambar/bola.jpeg" },
-  { word: "Celana",   img: "gambar/celana.jpeg" },
-  { word: "Donat",    img: "gambar/donat.jpeg" },
-  { word: "Elang",    img: "gambar/elang.jpeg" },
-  { word: "Foto",     img: "gambar/foto.jpeg" },
-  { word: "Gajah",    img: "gambar/gajah.jpeg" },
-  { word: "Harimau",  img: "gambar/harimau.jpeg" },
-  { word: "Ikan",     img: "gambar/ikan.jpeg" },
-  { word: "Jambu",    img: "gambar/jambu.jpeg" },
-  { word: "Kucing",   img: "gambar/kucing.jpeg" },
-  { word: "Lumba",    img: "gambar/lumba.jpeg" },
-  { word: "Mobil",    img: "gambar/mobil.jpeg" },
-  { word: "Nanas",    img: "gambar/nanas.jpeg" },
-  { word: "Obor",     img: "gambar/obor.jpeg" },
-  { word: "Pisang",   img: "gambar/pisang.jpeg" },
-  { word: "Qur'an",   img: "gambar/qur'an.jpeg" },
-  { word: "Rusa",     img: "gambar/rusa.jpeg" },
-  { word: "Sapi",     img: "gambar/sapi.jpeg" },
-  { word: "Topi",     img: "gambar/topi.jpeg" },
-  { word: "Uang",     img: "gambar/uang.jpeg" },
-  { word: "Vas",      img: "gambar/vas.jpeg" },
-  { word: "Wortel",   img: "gambar/wortel.jpeg" },
-  { word: "Xilofon",  img: "gambar/xilofon.jpeg" },
-  { word: "Yoyo",     img: "gambar/yoyo.jpeg" },
-  { word: "Zebra",    img: "gambar/zebra.jpeg" },
-];
+/* ================= DATA KARTU (dari database, diatur operator) =================
+   Tiap kartu: { huruf, word, img }.  Kalau database bermasalah, otomatis pakai data bawaan. */
+const data = <?= json_encode($hurufData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 
 /* ================= Border bergelombang + spiral ================= */
 (function drawCard() {
@@ -272,8 +250,8 @@ const $ = id => document.getElementById(id);
 
 function render() {
   const d = data[idx];
-  const L = String.fromCharCode(65 + idx);
-  $('letterBig').textContent = L;
+  const L = d.huruf;
+  $('letterBig').textContent = L.toUpperCase();
   $('letterSmall').textContent = L.toLowerCase();
   $('word').textContent = d.word;
 
@@ -286,7 +264,7 @@ let soundOn = true;          // default: suara ON
 function speak() {
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  const L = String.fromCharCode(65 + idx);
+  const L = data[idx].huruf;
   const u = new SpeechSynthesisUtterance(`${L}, ${data[idx].word}`);   // contoh: "A, Apel"
   u.lang = 'id-ID'; u.rate = .85;
   const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('id'));
@@ -311,9 +289,13 @@ $('btnNext').onclick = () => go(1);
 $('btnPrev').onclick = () => go(-1);
 
 // Kembali ke materi.php, langsung buka layar "Materi Huruf"
+// Jika dibuka dari halaman operator (?dari=operator), kembali ke halaman operator
+const BACK_URL = new URLSearchParams(location.search).get('dari') === 'operator'
+  ? '../operator/lihat_huruf.php'
+  : 'materi.php#huruf';
 $('btnBack').onclick = () => {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
-  window.location.href = 'materi.php#huruf';
+  window.location.href = BACK_URL;
 };
 
 $('btnSound').onclick = () => {
