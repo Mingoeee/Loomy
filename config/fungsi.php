@@ -172,3 +172,71 @@ function kirim_email($to, $subjek, $isi) {
 }
 function telepon_valid($t) { return (bool) preg_match('/^[0-9+\- ]{0,20}$/', $t); }
 function kop_hasil($n) { return $n >= KKM ? 'Terpenuhi' : 'Belum terpenuhi'; }
+
+/* ---------- v4: rincian jawaban kuis (koreksi guru, detail laporan operator, raport) ---------- */
+function rincian_hasil($hasil_id) {
+    global $pdo;
+    $st = $pdo->prepare('SELECT j.jawaban, j.benar, j.percobaan, s.id AS soal_id, s.pertanyaan, s.tampilan, s.pilihan_a, s.pilihan_b, s.pilihan_c, s.jawaban_benar, m.kategori
+        FROM jawaban_kuis j JOIN soal s ON s.id = j.soal_id LEFT JOIN materi m ON m.id = s.materi_id WHERE j.hasil_id = ? ORDER BY j.id');
+    $st->execute([(int) $hasil_id]);
+    return $st->fetchAll();
+}
+function teks_pilihan($r, $huruf) { $k = 'pilihan_' . strtolower((string) $huruf); return array_key_exists($k, $r) ? $r[$k] : ''; }
+function ringkas_rincian($rows) {
+    $total = count($rows); $benar = 0; $kat = [];
+    foreach ($rows as $r) {
+        $k = $r['kategori'] ?: 'lainnya';
+        if (!isset($kat[$k])) $kat[$k] = ['total' => 0, 'benar' => 0];
+        $kat[$k]['total']++;
+        if ($r['benar']) { $benar++; $kat[$k]['benar']++; }
+    }
+    foreach ($kat as $k => $v) $kat[$k]['persen'] = (int) round($v['benar'] / $v['total'] * 100);
+    return ['total' => $total, 'benar' => $benar, 'persen' => $total ? (int) round($benar / $total * 100) : 0, 'kategori' => $kat];
+}
+/* kalimat analisis: kategori mana yang sudah dikuasai dan mana yang perlu dilatih (batas = KKM) */
+function analisis_rincian($rg) {
+    $baik = []; $lemah = [];
+    foreach ($rg['kategori'] as $k => $v) {
+        $t = ucfirst($k) . ' (' . $v['benar'] . '/' . $v['total'] . ')';
+        if ($v['persen'] >= KKM) $baik[] = $t; else $lemah[] = $t;
+    }
+    $h = [];
+    if ($baik) $h[] = 'Sudah baik pada: ' . implode(', ', $baik) . '.';
+    if ($lemah) $h[] = 'Perlu dilatih lagi pada: ' . implode(', ', $lemah) . '.';
+    return implode(' ', $h);
+}
+function tampilan_soal_html($t) {
+    $t = (string) $t;
+    if ($t === '') return '';
+    if (preg_match('/^#[0-9a-fA-F]{6}$/', $t)) return '<span class="sw" style="background:' . e($t) . '" title="Warna ' . e($t) . '"></span>';
+    return '<span class="tp">' . e($t) . '</span>';
+}
+/* tabel rincian per soal. $kelas: 'rtabel' (layar) atau 'tbl' (cetak) */
+function tabel_rincian($rows, $kelas = 'rtabel') {
+    if (!$rows) return '';
+    $h = '<table class="' . e($kelas) . '"><thead><tr><th class="c">No</th><th>Soal</th><th>Materi</th><th>Jawaban murid</th><th>Jawaban benar</th><th>Hasil</th></tr></thead><tbody>';
+    foreach ($rows as $i => $r) {
+        $jm = $r['jawaban'] . '. ' . teks_pilihan($r, $r['jawaban']);
+        $jb = $r['jawaban_benar'] . '. ' . teks_pilihan($r, $r['jawaban_benar']);
+        $hasil = $r['benar'] ? '<span class="hb">&#10004; Benar</span>'
+            : '<span class="hs">&#10008; Salah</span>' . ((int) $r['percobaan'] > 1 ? '<br><small>benar setelah ' . (int) $r['percobaan'] . ' kali coba</small>' : '');
+        $h .= '<tr class="' . ($r['benar'] ? 'benar' : 'salah') . '"><td class="c">' . ($i + 1) . '</td><td>' . e($r['pertanyaan']) . ' ' . tampilan_soal_html($r['tampilan'])
+            . '</td><td>' . ($r['kategori'] ? e(ucfirst($r['kategori'])) : '-') . '</td><td>' . e($jm) . '</td><td>' . e($jb) . '</td><td>' . $hasil . '</td></tr>';
+    }
+    return $h . '</tbody></table>';
+}
+function ringkasan_akurasi_html($rg) {
+    if (!$rg['total']) return '';
+    $h = '<div class="akurasi"><p class="ak-angka"><b>' . $rg['benar'] . '</b> dari ' . $rg['total'] . ' soal dijawab benar pada percobaan pertama <span>(akurasi ' . $rg['persen'] . '%)</span></p>'
+       . '<div class="bar" role="img" aria-label="Akurasi ' . $rg['persen'] . ' persen"><i style="width:' . $rg['persen'] . '%"></i></div><ul class="ak-kat">';
+    foreach ($rg['kategori'] as $k => $v)
+        $h .= '<li class="' . ($v['persen'] >= KKM ? 'ok' : 'lemah') . '"><b>' . e(ucfirst($k)) . '</b> ' . $v['benar'] . '/' . $v['total'] . ' benar</li>';
+    return $h . '</ul><p class="ak-saran">' . e(analisis_rincian($rg)) . '</p></div>';
+}
+
+function ringkas_teks($t, $n = 60) {
+    $t = trim(preg_replace('/\s+/', ' ', (string) $t));
+    if ($t === '') return '-';
+    if (function_exists('mb_strimwidth')) return mb_strimwidth($t, 0, $n, '…', 'UTF-8');
+    return strlen($t) > $n ? substr($t, 0, $n - 3) . '...' : $t;
+}

@@ -198,3 +198,26 @@ a.stat:hover,a.stat:focus-visible{transform:translateY(-3px);box-shadow:0 5px 0 
 .pform .btn{margin-top:16px}
 .btn-hitam{background:#fff}
 @media(max-width:900px){.profil-grid{grid-template-columns:1fr}}
+
+/* ---------- v4: koreksi guru, rincian jawaban, akurasi ---------- */
+.koreksi{max-width:1000px}
+.koreksi .pform{margin-top:22px}
+.sub-judul{font-family:var(--fh);font-size:1.1rem;margin:20px 0 8px}
+.scroll-x{overflow-x:auto}
+.rtabel{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.95rem}
+.rtabel th{background:var(--main);text-align:left;padding:10px 12px;font-family:var(--fh)}
+.rtabel th:first-child{border-radius:10px 0 0 10px}.rtabel th:last-child{border-radius:0 10px 10px 0}
+.rtabel td{background:var(--top);padding:9px 12px;border-top:1px solid #222;border-bottom:1px solid #222;vertical-align:top}
+.rtabel td:first-child{border-left:1px solid #222;border-radius:10px 0 0 10px}.rtabel td:last-child{border-right:1px solid #222;border-radius:0 10px 10px 0}
+.rtabel .c{text-align:center}
+.rtabel tr.benar td{background:#eaffe5}.rtabel tr.salah td{background:#ffecec}
+.hb{color:#0a7a00;font-weight:700}.hs{color:#c00;font-weight:700}
+.sw{display:inline-block;width:18px;height:18px;border:1px solid #222;border-radius:4px;vertical-align:middle;margin-left:6px}
+.tp{margin-left:6px;font-size:1.1em}
+.akurasi{background:var(--top);border:1px solid #222;border-radius:12px;padding:14px 18px}
+.ak-angka{margin:0 0 8px;font-size:1.05rem}.ak-angka b{font-family:var(--fn);font-weight:400;font-size:1.6rem}.ak-angka span{color:#555}
+.bar{height:14px;background:#e8e8e8;border:1px solid #222;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#2fbf2f}
+.ak-kat{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0 4px}
+.ak-kat li{border:1px solid #222;border-radius:20px;padding:3px 14px;background:#d7f5d0}.ak-kat li.lemah{background:#ffd9d9}
+.ak-saran{margin:8px 0 0;font-weight:600}
+.catatan-guru{background:var(--top);border:1px solid #222;border-radius:12px;padding:14px 18px;margin-top:14px;white-space:pre-line}

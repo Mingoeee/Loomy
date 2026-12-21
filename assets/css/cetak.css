@@ -17,3 +17,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:11pt}
 .ttd div{width:40%}.ttd .garis{margin-top:70px;border-top:1px solid #000;padding-top:4px}
 .kosong{text-align:center;padding:30px}
 @media print{.no-print{display:none !important}body{padding:0}}
+
+.rinci-j{font-size:11pt;margin:16px 0 6px}
+.analisis{font-size:10.5pt;margin:6px 0 0}
+.tbl .sw{display:inline-block;width:12px;height:12px;border:1px solid #000;vertical-align:middle;margin-left:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tbl tr.salah td{background:#f3f3f3}.tbl .hs{font-weight:700}.tbl small{font-size:9pt}

@@ -1,3 +1,26 @@
+<?php
+/* murid/kuis.php - tampilan kuis milik tim + data soal dari database.
+   Alur: pilih nama (tanpa login) -> pilih kuis (bila lebih dari satu) -> kerjakan -> jawaban tersimpan lewat simpan_kuis.php */
+require_once __DIR__ . '/../config/koneksi.php';
+$dataMurid = $pdo->query('SELECT id, nama, kelas FROM murid ORDER BY nama')->fetchAll();
+$dataKuis = [];
+$qSoal = $pdo->prepare('SELECT * FROM soal WHERE jadwal_id = ? ORDER BY id');
+foreach ($pdo->query("SELECT * FROM jadwal WHERE jenis = 'kuis' ORDER BY tanggal, jam_mulai") as $j) {
+    $qSoal->execute([$j['id']]);
+    $daftar = [];
+    foreach ($qSoal->fetchAll() as $so) {
+        $pil = [];
+        foreach (['A', 'B', 'C'] as $L) $pil[] = ['h' => $L, 't' => $so['pilihan_' . strtolower($L)]];
+        $daftar[] = ['id' => (int) $so['id'], 'tanya' => $so['pertanyaan'], 'tampilan' => (string) $so['tampilan'],
+                     'gambar' => $so['gambar'] ? url($so['gambar']) : null, 'benar' => $so['jawaban_benar'], 'pilihan' => $pil];
+    }
+    if (!$daftar) continue;                                   // kuis tanpa soal tidak ditampilkan
+    $dataKuis[] = ['id' => (int) $j['id'], 'judul' => $j['judul'], 'kelas' => $j['kelas'], 'tanggal' => tgl_indo($j['tanggal']),
+                   'buka' => !STRICT_JADWAL || $j['tanggal'] <= date('Y-m-d'), 'soal' => $daftar];
+}
+$DATA = ['csrf' => csrf_token(), 'murid' => $dataMurid, 'kuis' => $dataKuis];
+$JSON = json_encode($DATA, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -238,14 +261,66 @@
     .opsi, .tombol { transition: none; }
     .opsi.goyang { animation: none; }
   }
+
+  /* ===== Layar pilih nama / pilih kuis ===== */
+  .layar-pilih {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2cqh;
+    padding: 5cqh 5cqw 15cqh;
+  }
+  .layar-pilih h1 {
+    font-family: var(--font);
+    font-weight: normal;
+    font-synthesis: none;
+    font-size: 8cqh;
+    color: var(--teks);
+    text-shadow: 0.3cqh 0.3cqh 0 rgba(0, 0, 0, 0.25);
+  }
+  .daftar {
+    width: 100%;
+    flex: 1;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3cqh 2.5cqw;
+    align-content: start;
+    padding: 1cqh 1.5cqw 2cqh;
+  }
+  .daftar .opsi { height: auto; min-height: 11cqh; padding: 1cqh 1.5cqw; font-size: 4cqh; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .daftar .opsi small { font-size: 2.6cqh; opacity: 0.8; }
+  .info-kosong { font-size: 4.6cqh; color: var(--navy); text-align: center; }
+  .simpan { font-size: 3.4cqh; color: var(--navy); min-height: 4cqh; }
+  .btn-kembali { position: absolute; left: 4cqw; bottom: 5cqh; }
 </style>
 </head>
 <body>
 
 <div class="stage">
 
+  <!-- ===== LAYAR PILIH NAMA (murid tidak perlu login) ===== -->
+  <main id="layarNama" class="screen active">
+    <div class="layar-pilih">
+      <h1>Siapa namamu?</h1>
+      <div class="daftar" id="daftarNama"></div>
+    </div>
+    <button class="tombol pink btn-kembali" id="kembaliNama">Kembali</button>
+  </main>
+
+  <!-- ===== LAYAR PILIH KUIS ===== -->
+  <main id="layarKuis" class="screen">
+    <div class="layar-pilih">
+      <h1 id="halo">Pilih kuis</h1>
+      <div class="info-kosong" id="infoKuis"></div>
+      <div class="daftar" id="daftarKuis"></div>
+    </div>
+    <button class="tombol pink btn-kembali" id="kembaliKuis">Kembali</button>
+  </main>
+
   <!-- ===== LAYAR SOAL ===== -->
-  <main id="layarSoal" class="screen active">
+  <main id="layarSoal" class="screen">
     <div class="progress" id="progress" aria-hidden="true"></div>
     <p class="tanya" id="tanya"></p>
     <div class="kotak" id="kotak" aria-hidden="true"></div>
@@ -260,6 +335,7 @@
       <h1>Hebat sekali!</h1>
       <div class="bintang" id="bintang" aria-hidden="true"></div>
       <div class="skor" id="skor"></div>
+      <div class="simpan" id="simpanInfo" aria-live="polite"></div>
       <div class="baris">
         <button class="tombol oranye" id="ulang">Main lagi</button>
         <button class="tombol pink" id="menu">Kembali</button>
@@ -270,35 +346,24 @@
 </div>
 
 <script>
-  // ====== ISI SOAL (ubah di sini kalau mau tambah / ganti soal) ======
-  // tanya   : kalimat soal
-  // warna   : kode warna untuk kotak besar di kiri  (untuk soal warna)
-  // benda   : tulisan / emoji di kotak besar kiri   (untuk soal angka, huruf, dll)
-  // benar   : jawaban yang benar (harus sama dengan salah satu pilihan)
-  // pilihan : daftar jawaban (urutannya diacak, huruf A/B/C dibuat otomatis)
-  var soal = [
-    { tanya: 'Mari kita lihat! Warna apakah ini?', warna: '#ff5252',
-      benar: 'Merah',  pilihan: ['Merah', 'Hijau', 'Kuning'] },
-
-    { tanya: 'Mari kita lihat! Warna apakah ini?', warna: '#3b82f6',
-      benar: 'Biru',   pilihan: ['Biru', 'Kuning', 'Merah'] },
-
-    { tanya: 'Mari kita lihat! Warna apakah ini?', warna: '#ffd93b',
-      benar: 'Kuning', pilihan: ['Biru', 'Kuning', 'Merah'] },
-
-    { tanya: 'Mari kita hitung! Ada berapa apel?', benda: '🍎🍎🍎',
-      benar: '3',      pilihan: ['2', '3', '4'] },
-
-    { tanya: 'Mari kita lihat! Huruf apakah ini?', benda: 'A',
-      benar: 'A',      pilihan: ['B', 'A', 'D'] }
-  ];
+  // ====== DATA DARI DATABASE (dibuat PHP di bagian atas file ini) ======
+  // murid : daftar murid (pilih nama, tanpa login)
+  // kuis  : jadwal kuis + soalnya. Soal diatur Operator di menu Kuis.
+  //   tampilan : isi kotak besar di kiri (emoji / huruf / angka, atau kode warna #ff0000)
+  //   pilihan  : {h: huruf asli A/B/C di database, t: teks}; urutan tampil diacak, label A/B/C dibuat otomatis
+  var DATA = <?= $JSON ?>;
 
   var HURUF = ['A', 'B', 'C', 'D'];
 
+  var murid = null;  // murid yang sedang bermain
+  var kuis = null;   // kuis yang dikerjakan
+  var soal = [];     // soal kuis itu
   var no = 0;        // nomor soal sekarang
   var skor = 0;      // jumlah soal benar di percobaan pertama
   var salah = false; // sudah salah di soal ini?
   var kunci = false; // sudah dijawab benar? (tombol dikunci sebentar)
+  var percobaan = 0; // berapa kali menjawab di soal ini
+  var catat = {};    // soal_id -> {h: jawaban PERTAMA, p: jumlah percobaan} (dikirim ke guru untuk dikoreksi)
 
   function $(id) { return document.getElementById(id); }
 
@@ -323,23 +388,83 @@
     return daftar.slice().sort(function () { return Math.random() - 0.5; });
   }
 
+  function tombolDaftar(teks, kecil, aksi) {
+    var b = document.createElement('button');
+    b.className = 'opsi';
+    var a = document.createElement('span'); a.textContent = teks; b.appendChild(a);
+    if (kecil) { var c = document.createElement('small'); c.textContent = kecil; b.appendChild(c); }
+    b.addEventListener('click', aksi);
+    return b;
+  }
+
+  // ===== 1. pilih nama =====
+  function tampilNama() {
+    var d = $('daftarNama');
+    d.innerHTML = '';
+    if (!DATA.murid.length) {
+      var p = document.createElement('div');
+      p.className = 'info-kosong';
+      p.textContent = 'Data murid belum diisi. Minta Pak/Bu Guru ya!';
+      d.appendChild(p);
+    }
+    DATA.murid.forEach(function (m) {
+      d.appendChild(tombolDaftar(m.nama, m.kelas, function () { pilihMurid(m); }));
+    });
+    tampilkanLayar('layarNama');
+    bicara('Siapa namamu?');
+  }
+
+  // ===== 2. pilih kuis (kuis untuk kelas murid itu) =====
+  function pilihMurid(m) {
+    murid = m;
+    var ada = DATA.kuis.filter(function (k) {
+      return k.buka && (k.kelas === 'Semua' || k.kelas === m.kelas);
+    });
+    if (ada.length === 1) { mulaiKuis(ada[0]); return; }
+    $('halo').textContent = 'Halo, ' + m.nama + '!';
+    $('infoKuis').textContent = ada.length ? '' : 'Belum ada kuis untuk kelasmu.';
+    var d = $('daftarKuis');
+    d.innerHTML = '';
+    ada.forEach(function (k) {
+      d.appendChild(tombolDaftar(k.judul, k.tanggal + ' • ' + k.soal.length + ' soal', function () { mulaiKuis(k); }));
+    });
+    tampilkanLayar('layarKuis');
+    bicara('Halo ' + m.nama + '. ' + (ada.length ? 'Pilih kuis' : 'Belum ada kuis'));
+  }
+
+  function mulaiKuis(k) {
+    kuis = k;
+    soal = k.soal;
+    mulai();
+  }
+
+  // ===== 3. kerjakan soal =====
   function tampilSoal() {
     var s = soal[no];
     salah = false;
     kunci = false;
+    percobaan = 0;
 
     $('tanya').textContent = s.tanya;
     $('pesan').textContent = '';
 
-    // kotak besar di kiri
+    // kotak besar di kiri: gambar soal, warna, atau emoji/huruf/angka
     var k = $('kotak');
-    if (s.warna) {
+    var warna = /^#[0-9a-fA-F]{6}$/.test(s.tampilan);
+    k.textContent = '';
+    k.style.removeProperty('--c');
+    if (s.gambar) {
+      k.className = 'kotak benda';
+      var im = document.createElement('img');
+      im.src = s.gambar; im.alt = '';
+      im.style.maxWidth = '100%'; im.style.maxHeight = '100%';
+      k.appendChild(im);
+    } else if (warna) {
       k.className = 'kotak warna';
-      k.style.setProperty('--c', s.warna);
-      k.textContent = '';
+      k.style.setProperty('--c', s.tampilan);
     } else {
       k.className = 'kotak benda';
-      k.textContent = s.benda;
+      k.textContent = s.tampilan || '❓';
     }
 
     // titik kemajuan
@@ -352,27 +477,31 @@
 
     // pilihan jawaban: A. B. C. (urutan isi diacak)
     $('pilihan').innerHTML = '';
-    acak(s.pilihan).forEach(function (isi, i) {
+    acak(s.pilihan).forEach(function (p, i) {
       var b = document.createElement('button');
       b.className = 'opsi';
-      b.textContent = HURUF[i] + '. ' + isi;
-      b.addEventListener('click', function () { jawab(b, isi); });
+      b.textContent = HURUF[i] + '. ' + p.t;
+      b.addEventListener('click', function () { jawab(b, p); });
       $('pilihan').appendChild(b);
     });
 
     // bacakan soal; untuk soal warna, tambahkan kalimat tanya
-    bicara(s.warna ? 'Warna apakah ini?' : s.tanya);
+    bicara(warna ? 'Warna apakah ini?' : s.tanya);
   }
 
-  function jawab(tombol, isi) {
+  function jawab(tombol, p) {
     if (kunci) return;
+    var s = soal[no];
+    percobaan++;
+    if (!catat[s.id]) catat[s.id] = { h: p.h, p: 1 };   // jawaban pertama itulah yang dinilai
+    catat[s.id].p = percobaan;
 
-    if (isi === soal[no].benar) {
+    if (p.h === s.benar) {
       kunci = true;
       if (!salah) skor++;
       tombol.classList.add('benar');
       $('pesan').textContent = 'Hebat!';
-      bicara('Hebat! Ini ' + isi);
+      bicara('Hebat! Ini ' + p.t);
       setTimeout(soalBerikut, 1500);
     } else {
       salah = true;
@@ -393,6 +522,26 @@
     }
   }
 
+  // ===== 4. hasil + simpan ke database (supaya guru bisa mengoreksi) =====
+  function simpanHasil() {
+    var info = $('simpanInfo');
+    info.textContent = 'Menyimpan nilai...';
+    var jawaban = soal.map(function (s) {
+      var c = catat[s.id] || { h: '', p: 1 };
+      return { soal_id: s.id, huruf: c.h, percobaan: c.p };
+    });
+    fetch('simpan_kuis.php', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ csrf: DATA.csrf, murid_id: murid.id, jadwal_id: kuis.id, jawaban: jawaban })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      info.textContent = d.ok ? 'Nilaimu sudah tersimpan ✔' : (d.pesan || 'Nilai belum tersimpan.');
+    }).catch(function () {
+      info.textContent = 'Nilai belum tersimpan. Beri tahu gurumu ya.';
+    });
+  }
+
   function tampilHasil() {
     var bintang = '';
     for (var i = 0; i < soal.length; i++) bintang += (i < skor ? '⭐' : '☆');
@@ -400,27 +549,31 @@
     $('skor').textContent = skor + ' dari ' + soal.length + ' benar';
     tampilkanLayar('layarHasil');
     bicara('Hebat sekali! ' + skor + ' dari ' + soal.length + ' benar');
+    simpanHasil();
   }
 
   function mulai() {
     no = 0;
     skor = 0;
+    catat = {};
+    $('simpanInfo').textContent = '';
     tampilkanLayar('layarSoal');
     tampilSoal();
   }
 
+  function keMenu() {
+    try { speechSynthesis.cancel(); } catch (e) { /* abaikan */ }
+    window.location.href = 'menu.php';
+  }
+
   // Tombol-tombol: Kembali -> menu (Pilih Kategori)
-  $('kembali').addEventListener('click', function () {
-    try { speechSynthesis.cancel(); } catch (e) { /* abaikan */ }
-    window.location.href = 'menu.php';
-  });
-  $('menu').addEventListener('click', function () {
-    try { speechSynthesis.cancel(); } catch (e) { /* abaikan */ }
-    window.location.href = 'menu.php';
-  });
+  $('kembali').addEventListener('click', keMenu);
+  $('menu').addEventListener('click', keMenu);
+  $('kembaliNama').addEventListener('click', keMenu);
+  $('kembaliKuis').addEventListener('click', tampilNama);
   $('ulang').addEventListener('click', mulai);
 
-  mulai();
+  tampilNama();
 </script>
 </body>
 </html>
