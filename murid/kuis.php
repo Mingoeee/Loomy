@@ -357,6 +357,71 @@ $JSON = json_encode($DATA, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP 
   .kartu-nama:focus-visible { outline: 0.6cqh solid var(--oranye); outline-offset: 0.4cqh; }
   #kembaliNama { left: auto; right: 4cqw; }   /* di kanan supaya tidak menutupi papan PLAYGROUND */
   @media (prefers-reduced-motion: reduce) { .kartu-nama { transition: none; } }
+
+  /* ===== Layar pilih kuis (versi taman warna-warni) ===== */
+  #layarKuis {
+    background: url('gambar/bg-menu.png') center / cover no-repeat;
+  }
+  .judul-kuis {
+    position: absolute;
+    top: 20cqh;
+    left: 4cqw;
+    right: 4cqw;
+    text-align: center;
+    font-family: var(--font);
+    font-weight: normal;
+    font-synthesis: none;
+    font-size: 7cqh;
+    line-height: 1.2;
+    color: var(--teks);
+  }
+  .info-kuis {
+    position: absolute;
+    top: 38cqh;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 4.6cqh;
+    color: var(--navy);
+  }
+  .daftar-kuis {
+    position: absolute;
+    left: 24cqw;
+    right: 24cqw;
+    top: 37cqh;
+    bottom: 14cqh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4.5cqh;
+    padding: 1cqh;
+  }
+  .kartu-kuis {
+    flex: none;
+    min-height: 17cqh;
+    padding: 1.5cqh 2cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8cqh;
+    font-family: var(--font);
+    font-weight: normal;
+    font-synthesis: none;
+    color: var(--teks);
+    text-align: center;
+    background: #fff1c6;
+    border: 0.45cqh solid #c8905a;
+    border-radius: 1cqh;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .kartu-kuis .judul { font-size: 4.2cqh; }
+  .kartu-kuis .ket { font-size: 3.6cqh; color: #333; }
+  .kartu-kuis:hover, .kartu-kuis:focus-visible { transform: translateY(-0.6cqh); }
+  .kartu-kuis:focus-visible { outline: 0.6cqh solid var(--oranye); outline-offset: 0.4cqh; }
+  #kembaliKuis { left: auto; right: 4cqw; }
+  @media (prefers-reduced-motion: reduce) { .kartu-kuis { transition: none; } }
 </style>
 </head>
 <body>
@@ -373,11 +438,9 @@ $JSON = json_encode($DATA, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP 
 
   <!-- ===== LAYAR PILIH KUIS ===== -->
   <main id="layarKuis" class="screen">
-    <div class="layar-pilih">
-      <h1 id="halo">Pilih kuis</h1>
-      <div class="info-kosong" id="infoKuis"></div>
-      <div class="daftar" id="daftarKuis"></div>
-    </div>
+    <h1 class="judul-kuis" id="halo">Pilih kuis</h1>
+    <div class="info-kuis" id="infoKuis"></div>
+    <div class="daftar-kuis" id="daftarKuis"></div>
     <button class="tombol pink btn-kembali" id="kembaliKuis">Kembali</button>
   </main>
 
@@ -515,15 +578,23 @@ $JSON = json_encode($DATA, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP 
       return k.buka && (k.kelas === 'Semua' || k.kelas === m.kelas);
     });
     if (ada.length === 1) { mulaiKuis(ada[0]); return; }
-    $('halo').textContent = 'Halo, ' + m.nama + '!';
+    var depan = m.nama.split(' ')[0];                    // pakai nama depan saja
+    $('halo').textContent = 'Halo ' + depan + ', mau mulai dari mana?';
     $('infoKuis').textContent = ada.length ? '' : 'Belum ada kuis untuk kelasmu.';
     var d = $('daftarKuis');
     d.innerHTML = '';
     ada.forEach(function (k) {
-      d.appendChild(tombolDaftar(k.judul, k.tanggal + ' • ' + k.soal.length + ' soal', function () { mulaiKuis(k); }));
+      var b = document.createElement('button');
+      b.className = 'kartu-kuis';
+      var j = document.createElement('span'); j.className = 'judul'; j.textContent = k.judul;
+      var t = document.createElement('span'); t.className = 'ket'; t.textContent = k.tanggal + ' • ' + k.soal.length + ' soal';
+      b.appendChild(j);
+      b.appendChild(t);
+      b.addEventListener('click', function () { mulaiKuis(k); });
+      d.appendChild(b);
     });
     tampilkanLayar('layarKuis');
-    bicara('Halo ' + m.nama + '. ' + (ada.length ? 'Pilih kuis' : 'Belum ada kuis'));
+    bicara('Halo ' + depan + '. ' + (ada.length ? 'Mau mulai dari mana?' : 'Belum ada kuis'));
   }
 
   function mulaiKuis(k) {
