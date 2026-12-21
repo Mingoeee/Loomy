@@ -262,7 +262,7 @@ $JSON = json_encode($DATA, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP 
     .opsi.goyang { animation: none; }
   }
 
-  /* ===== Layar pilih nama / pilih kuis ===== */
+  /* ===== Layar pilih kuis ===== */
   .layar-pilih {
     height: 100%;
     display: flex;
@@ -294,6 +294,69 @@ $JSON = json_encode($DATA, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP 
   .info-kosong { font-size: 4.6cqh; color: var(--navy); text-align: center; }
   .simpan { font-size: 3.4cqh; color: var(--navy); min-height: 4cqh; }
   .btn-kembali { position: absolute; left: 4cqw; bottom: 5cqh; }
+
+  /* ===== Layar pilih nama (versi taman warna-warni + dropdown kelas) ===== */
+  #layarNama {
+    background: url('gambar/bg-menu.png') center / cover no-repeat;
+  }
+  .judul-nama {
+    position: absolute;
+    top: 6cqh;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: var(--font);
+    font-weight: normal;
+    font-synthesis: none;
+    font-size: 8cqh;
+    color: var(--teks);
+  }
+  .pilih-kelas {
+    position: absolute;
+    top: 3cqh;
+    right: 4cqw;
+    width: 22cqw;
+    padding: 0.6cqh 1cqw;
+    font-family: var(--font);
+    font-size: 3.6cqh;
+    color: var(--teks);
+    background: #f2f4fb;
+    border: 0.4cqh solid #000;
+    border-radius: 1cqh;
+    cursor: pointer;
+  }
+  .grid-nama {
+    position: absolute;
+    left: 6.5cqw;
+    right: 6.5cqw;
+    top: 22cqh;
+    bottom: 14cqh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3cqh 3cqw;
+    align-content: start;
+    padding: 1cqh;
+  }
+  .kartu-nama {
+    min-height: 13cqh;
+    padding: 1cqh 1.5cqw;
+    font-family: var(--font);
+    font-size: 4cqh;
+    font-weight: normal;
+    font-synthesis: none;
+    color: var(--teks);
+    text-align: center;
+    background: #fff1c6;
+    border: 0.45cqh solid #c8905a;
+    border-radius: 1cqh;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .kartu-nama:hover, .kartu-nama:focus-visible { transform: translateY(-0.6cqh); }
+  .kartu-nama:focus-visible { outline: 0.6cqh solid var(--oranye); outline-offset: 0.4cqh; }
+  #kembaliNama { left: auto; right: 4cqw; }   /* di kanan supaya tidak menutupi papan PLAYGROUND */
+  @media (prefers-reduced-motion: reduce) { .kartu-nama { transition: none; } }
 </style>
 </head>
 <body>
@@ -302,10 +365,9 @@ $JSON = json_encode($DATA, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP 
 
   <!-- ===== LAYAR PILIH NAMA (murid tidak perlu login) ===== -->
   <main id="layarNama" class="screen active">
-    <div class="layar-pilih">
-      <h1>Siapa namamu?</h1>
-      <div class="daftar" id="daftarNama"></div>
-    </div>
+    <h1 class="judul-nama">Siapa Namamu?</h1>
+    <select id="pilihKelas" class="pilih-kelas" aria-label="Pilih kelas"></select>
+    <div class="grid-nama" id="daftarNama"></div>
     <button class="tombol pink btn-kembali" id="kembaliNama">Kembali</button>
   </main>
 
@@ -397,19 +459,51 @@ $JSON = json_encode($DATA, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP 
     return b;
   }
 
-  // ===== 1. pilih nama =====
-  function tampilNama() {
+  // ===== 1. pilih nama (bisa difilter per kelas lewat dropdown) =====
+  function isiDropdownKelas() {
+    var sel = $('pilihKelas');
+    if (sel.options.length) return;               // sudah diisi, jangan diulang
+    var semua = document.createElement('option');
+    semua.value = 'Semua';
+    semua.textContent = 'Semua Kelas';
+    sel.appendChild(semua);
+    var sudah = [];
+    DATA.murid.forEach(function (m) {
+      if (sudah.indexOf(m.kelas) === -1) sudah.push(m.kelas);
+    });
+    sudah.sort().forEach(function (k) {
+      var o = document.createElement('option');
+      o.value = k;
+      o.textContent = k;
+      sel.appendChild(o);
+    });
+  }
+
+  function tampilDaftarNama() {
     var d = $('daftarNama');
+    var kelas = $('pilihKelas').value;
     d.innerHTML = '';
-    if (!DATA.murid.length) {
+    var daftar = DATA.murid.filter(function (m) {
+      return kelas === 'Semua' || m.kelas === kelas;
+    });
+    if (!daftar.length) {
       var p = document.createElement('div');
       p.className = 'info-kosong';
-      p.textContent = 'Data murid belum diisi. Minta Pak/Bu Guru ya!';
+      p.textContent = DATA.murid.length ? 'Belum ada murid di kelas ini.' : 'Data murid belum diisi. Minta Pak/Bu Guru ya!';
       d.appendChild(p);
     }
-    DATA.murid.forEach(function (m) {
-      d.appendChild(tombolDaftar(m.nama, m.kelas, function () { pilihMurid(m); }));
+    daftar.forEach(function (m) {
+      var b = document.createElement('button');
+      b.className = 'kartu-nama';
+      b.textContent = m.nama;
+      b.addEventListener('click', function () { pilihMurid(m); });
+      d.appendChild(b);
     });
+  }
+
+  function tampilNama() {
+    isiDropdownKelas();
+    tampilDaftarNama();
     tampilkanLayar('layarNama');
     bicara('Siapa namamu?');
   }
@@ -572,6 +666,7 @@ $JSON = json_encode($DATA, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP 
   $('kembaliNama').addEventListener('click', keMenu);
   $('kembaliKuis').addEventListener('click', tampilNama);
   $('ulang').addEventListener('click', mulai);
+  $('pilihKelas').addEventListener('change', tampilDaftarNama);
 
   tampilNama();
 </script>
