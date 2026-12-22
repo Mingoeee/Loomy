@@ -1,3 +1,9 @@
+<?php
+require_once __DIR__ . '/../config/koneksi.php';
+require_once __DIR__ . '/../config/warna.php';
+try { $warnaData = warna_ambil($pdo); }
+catch (Throwable $e) { $warnaData = [[]]; }
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -153,36 +159,9 @@
 </div>
 
 <script>
-/* ================= DATA WARNA: 3 slide x 6 warna = 18 =================
-   name  : nama yang ditampilkan & diucapkan
-   color : warna kotak
-   border: warna garis tepi kotak */
-const slides = [
-  [ // Slide 1
-    { name: "Hitam",  color: "#2b3335", border: "#161b1c" },
-    { name: "Merah",  color: "#ff5252", border: "#c13a3a" },
-    { name: "Hijau",  color: "#26a69a", border: "#0b6b60" },
-    { name: "Oranye", color: "#ffa726", border: "#f4511e" },
-    { name: "Ungu",   color: "#ab47bc", border: "#6a1b9a" },
-    { name: "Biru",   color: "#42a5f5", border: "#1565c0" },
-  ],
-  [ // Slide 2
-    { name: "Kuning",     color: "#ffeb3b", border: "#e0b800" },
-    { name: "Putih",      color: "#ffffff", border: "#b9b9b9" },
-    { name: "Merah Muda", color: "#f8a5c2", border: "#d9567f" },
-    { name: "Cokelat",    color: "#8d5a3b", border: "#5a3720" },
-    { name: "Abu-abu",    color: "#9e9e9e", border: "#6b6b6b" },
-    { name: "Biru Muda",  color: "#81d4fa", border: "#2b9bd6" },
-  ],
-  [ // Slide 3
-    { name: "Hijau Muda", color: "#9ccc65", border: "#5f8f2a" },
-    { name: "Emas",       color: "#d4af37", border: "#9a7b17" },
-    { name: "Perak",      color: "#c0c0c0", border: "#8a8a8a" },
-    { name: "Krem",       color: "#f5e6c4", border: "#cdb98a" },
-    { name: "Marun",      color: "#800020", border: "#4d0013" },
-    { name: "Tosca",      color: "#1de9d6", border: "#0aa89a" },
-  ],
-];
+/* ================= DATA WARNA (dari database, diatur operator) =================
+   6 warna per slide. Kalau database bermasalah, otomatis pakai data bawaan. */
+const slides = <?= json_encode($warnaData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 
 let cur = 0;
 let soundOn = true;
@@ -235,10 +214,13 @@ function goTo(n) {
 $('btnNext').onclick = () => goTo(cur + 1);
 $('btnPrev').onclick = () => goTo(cur - 1);
 
-// Kembali ke materi.php (layar "Mau belajar apa?")
+// Kembali ke materi.php (layar "Mau belajar apa?"); kalau dibuka dari operator (?dari=operator), ke daftar materi operator
+const BACK_URL = new URLSearchParams(location.search).get('dari') === 'operator'
+  ? '../operator/materi.php'
+  : 'materi.php';
 $('btnBack').onclick = () => {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
-  window.location.href = 'materi.php';
+  window.location.href = BACK_URL;
 };
 
 function updateSoundBtn() {

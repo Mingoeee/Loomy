@@ -23,12 +23,13 @@ require __DIR__ . '/../template/header.php';
 </form>
 <div class="cards">
   <?php foreach ($rows as $m):
-    // Kategori Huruf / Angka punya halaman sendiri:
-    //   Lihat -> pilihan (Mengenal / Menulis), Ubah -> atur isi tiap kartu.
-    // Kategori lain (Warna) tetap memakai lihat_materi.php dan ubah_materi.php.
+    // Kategori Huruf / Angka / Warna punya halaman sendiri:
+    //   Lihat -> Huruf & Angka: pilihan (Mengenal / Menulis); Warna: langsung halaman belajar warna murid.
+    //   Ubah  -> atur isi tiap kartu / warna.
     $kat = strtolower(trim($m['kategori']));
-    $lihat = in_array($kat, ['huruf', 'angka'], true) ? 'lihat_' . $kat . '.php' : 'lihat_materi.php?id=' . (int) $m['id'];
-    $ubah  = in_array($kat, ['huruf', 'angka'], true) ? 'kelola_' . $kat . '.php?id=' . (int) $m['id'] : 'ubah_materi.php?id=' . (int) $m['id'];
+    $lihatMap = ['huruf' => 'lihat_huruf.php', 'angka' => 'lihat_angka.php', 'warna' => url('murid/BelajarWarna.php?dari=operator')];
+    $lihat = $lihatMap[$kat] ?? 'lihat_materi.php?id=' . (int) $m['id'];
+    $ubah  = in_array($kat, ['huruf', 'angka', 'warna'], true) ? 'kelola_' . $kat . '.php?id=' . (int) $m['id'] : 'ubah_materi.php?id=' . (int) $m['id'];
     $aksi = '<a class="btn btn-ok sm" href="' . $lihat . '">Lihat</a>' .
       '<div class="macts"><a class="btn btn-info sm" href="' . $ubah . '">Ubah</a>' . form_hapus($m['id'], 'Hapus materi ini?') . '</div>';
     echo kartu_materi($m, $aksi);
