@@ -1,3 +1,9 @@
+<?php
+require_once __DIR__ . '/../config/koneksi.php';
+require_once __DIR__ . '/../config/angka.php';
+try { $angkaData = angka_ambil($pdo); }
+catch (Throwable $e) { $angkaData = array_map(fn($d) => [$d['kata'], $d['gambar']], angka_default()); }
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -158,44 +164,10 @@
 </div>
 
 <script>
-/* ================= DATA ANGKA 1-30 =================
-   Objek dipilih acak (sudah diacak tetap, tidak berurutan).
-   Gambar memakai foto yang sama dengan halaman huruf (folder "gambar/").
-   Ganti objek angka tertentu cukup dengan mengubah baris di bawah.
-   Catatan: nama file harus SAMA PERSIS dengan yang ada di folder gambar
-   (termasuk ekstensinya: .jpeg / .jpg / .png). */
-const objekAngka = [
-  ["Vas",     "gambar/vas.jpeg"],       // 1
-  ["Kucing",  "gambar/kucing.jpeg"],    // 2
-  ["Donat",   "gambar/donat.jpeg"],     // 3
-  ["Bola",    "gambar/bola.jpeg"],      // 4
-  ["Topi",    "gambar/topi.jpeg"],      // 5
-  ["Apel",    "gambar/apel.jpeg"],      // 6
-  ["Pisang",  "gambar/pisang.jpeg"],    // 7
-  ["Ikan",    "gambar/ikan.jpeg"],      // 8
-  ["Mobil",   "gambar/mobil.jpeg"],     // 9
-  ["Jambu",   "gambar/jambu.jpeg"],     // 10
-  ["Wortel",  "gambar/wortel.jpeg"],    // 11
-  ["Celana",  "gambar/celana.jpeg"],    // 12
-  ["Nanas",   "gambar/nanas.jpeg"],     // 13
-  ["Zebra",   "gambar/zebra.jpeg"],     // 14
-  ["Sapi",    "gambar/sapi.jpeg"],      // 15
-  ["Foto",    "gambar/foto.jpeg"],      // 16
-  ["Apel",    "gambar/apel.jpeg"],      // 17
-  ["Gajah",   "gambar/gajah.jpeg"],     // 18
-  ["Yoyo",    "gambar/yoyo.jpeg"],      // 19
-  ["Uang",    "gambar/uang.jpeg"],      // 20
-  ["Rusa",    "gambar/rusa.jpeg"],      // 21
-  ["Obor",    "gambar/obor.jpeg"],      // 22
-  ["Lumba",   "gambar/lumba.jpeg"],     // 23
-  ["Elang",   "gambar/elang.jpeg"],     // 24
-  ["Harimau", "gambar/harimau.jpeg"],   // 25
-  ["Xilofon", "gambar/xilofon.jpeg"],   // 26
-  ["Qur'an",  "gambar/qur'an.jpeg"],    // 27  (nama file di folder: qur'an)
-  ["Bola",    "gambar/bola.jpeg"],      // 28
-  ["Donat",   "gambar/donat.jpeg"],     // 29
-  ["Pisang",  "gambar/pisang.jpeg"],    // 30
-];
+/* ================= DATA ANGKA 1-30 (dari database, diatur operator) =================
+   Tiap baris: [nama objek, file gambar]; baris pertama = angka 1.
+   Kalau database bermasalah, otomatis pakai data bawaan. */
+const objekAngka = <?= json_encode($angkaData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 
 const satuan = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan"];
 function terbilang(n) {
@@ -307,7 +279,7 @@ function speak() {
 }
 
 function go(step) {
-  n = ((n - 1 + step + 30) % 30) + 1;
+  n = ((n - 1 + step + objekAngka.length) % objekAngka.length) + 1;
   render();
   if (soundOn) speak();
 }
@@ -323,9 +295,13 @@ $('btnNext').onclick = () => go(1);
 $('btnPrev').onclick = () => go(-1);
 
 // Tombol kembali -> materi.php, langsung buka layar "Materi Angka"
+// Jika dibuka dari halaman operator (?dari=operator), kembali ke halaman operator
+const BACK_URL = new URLSearchParams(location.search).get('dari') === 'operator'
+  ? '../operator/lihat_angka.php'
+  : 'materi.php#angka';
 $('btnBack').onclick = () => {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
-  window.location.href = 'materi.php#angka';
+  window.location.href = BACK_URL;
 };
 
 $('btnSound').onclick = () => {

@@ -23,15 +23,12 @@ require __DIR__ . '/../template/header.php';
 </form>
 <div class="cards">
   <?php foreach ($rows as $m):
-    // Materi kategori "Huruf" -> buka halaman pilihan (Mengenal Huruf / Menulis Huruf)
-    // Kategori lain tetap memakai lihat_materi.php seperti sebelumnya
-    $lihat = (strcasecmp(trim($m['kategori']), 'Huruf') === 0)
-        ? 'lihat_huruf.php'
-        : 'lihat_materi.php?id=' . (int) $m['id'];
-    // Materi kategori "Huruf": Ubah -> atur isi tiap kartu huruf (huruf, nama objek, gambar)
-    $ubah = (strcasecmp(trim($m['kategori']), 'Huruf') === 0)
-        ? 'kelola_huruf.php?id=' . (int) $m['id']
-        : 'ubah_materi.php?id=' . (int) $m['id'];
+    // Kategori Huruf / Angka punya halaman sendiri:
+    //   Lihat -> pilihan (Mengenal / Menulis), Ubah -> atur isi tiap kartu.
+    // Kategori lain (Warna) tetap memakai lihat_materi.php dan ubah_materi.php.
+    $kat = strtolower(trim($m['kategori']));
+    $lihat = in_array($kat, ['huruf', 'angka'], true) ? 'lihat_' . $kat . '.php' : 'lihat_materi.php?id=' . (int) $m['id'];
+    $ubah  = in_array($kat, ['huruf', 'angka'], true) ? 'kelola_' . $kat . '.php?id=' . (int) $m['id'] : 'ubah_materi.php?id=' . (int) $m['id'];
     $aksi = '<a class="btn btn-ok sm" href="' . $lihat . '">Lihat</a>' .
       '<div class="macts"><a class="btn btn-info sm" href="' . $ubah . '">Ubah</a>' . form_hapus($m['id'], 'Hapus materi ini?') . '</div>';
     echo kartu_materi($m, $aksi);
