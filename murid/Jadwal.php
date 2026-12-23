@@ -63,7 +63,7 @@
   /* Daftar kegiatan: [nama, gambar, emoji cadangan] */
   var K = {
     doa: ['berdoa', 'gambar/berdoa.png', '🙏'],
-    istirahat: ['istirahat', 'gambar/istirahat.png', '🍱'],
+    istirahat: ['istirahat', 'gambar/makan.png', '🍱'],
     kuis: ['kuis', 'gambar/kuiss.png', '❓'],
     pulang: ['pulang', 'gambar/pulang.png', '🏠'],
     mewarnai: ['mewarnai', 'gambar/warnain.png', '🖍️'],
