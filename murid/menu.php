@@ -168,7 +168,7 @@
     <h1>Pilih Kategori!</h1>
 
     <div class="cards">
-      <button class="card" data-go="jadwal.php">
+      <button class="card" data-go="pilih-kelas.php">
         <span class="icon" aria-hidden="true"><img src="gambar/jadwal.png" alt="" onerror="this.replaceWith('📅')"></span>
         <span class="label">Jadwal</span>
       </button>
