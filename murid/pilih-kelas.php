@@ -8,6 +8,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Poppins:wght@700&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+    font-family: 'Marykate';
+    src: url('fonts/marykate.ttf') format('truetype'),
+         url('fonts/marykate.otf') format('opentype');
+    font-display: swap;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
 
@@ -69,6 +75,25 @@
   .pilihan button:active { transform: translateY(2px); }
   .pilihan button:focus-visible { outline: 4px solid #1f3a8a; outline-offset: 3px; }
 
+  .kembali {
+    position: absolute;
+    top: 84cqh;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 22cqw;
+    padding: .2em .8em;
+    font-family: 'Marykate', 'Fredoka', sans-serif;
+    font-size: 5.5cqh;
+    color: #fff;
+    background: #e8507f;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 5px 0 #2b2b2b;
+    cursor: pointer;
+  }
+  .kembali:hover { transform: translateX(-50%) translateY(-3px); }
+  .kembali:focus-visible { outline: 4px solid #1b2a41; outline-offset: 3px; }
+
   @media (prefers-reduced-motion: reduce) {
     .pilihan button { transition: none; }
   }
@@ -83,9 +108,16 @@
     <button type="button" data-kelas="A">JADWAL TK A</button>
     <button type="button" data-kelas="B">JADWAL TK B</button>
   </div>
+
+  <button type="button" class="kembali" id="kembali">Kembali</button>
 </div>
 
 <script>
+  // Tombol Kembali -> ke menu utama
+  document.getElementById('kembali').addEventListener('click', function () {
+    window.location.href = 'menu.php';
+  });
+
   // Ganti kalau nama file halaman jadwalmu berbeda
   var HALAMAN_JADWAL = 'jadwal.php';
 

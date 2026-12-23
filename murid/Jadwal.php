@@ -94,9 +94,22 @@
     }
   };
 
+  /* Jam tiap hari, urutannya sama dengan kegiatan. Pulang selalu 10.00 */
   var JAM = {
-    A: ['08.00', '08.15', '09.00', '09.45'],
-    B: ['08.00', '08.15', '09.15', '10.15']
+    A: {
+      Senin:  ['07.30', '08.00', '09.00', '10.00'],
+      Selasa: ['08.00', '08.20', '09.10', '10.00'],
+      Rabu:   ['07.45', '08.00', '09.00', '10.00'],
+      Kamis:  ['08.00', '08.45', '09.15', '10.00'],
+      Jumat:  ['07.30', '07.50', '08.45', '10.00']
+    },
+    B: {
+      Senin:  ['07.30', '07.45', '08.45', '10.00'],
+      Selasa: ['08.00', '08.50', '09.10', '10.00'],
+      Rabu:   ['07.30', '07.50', '08.50', '10.00'],
+      Kamis:  ['07.45', '08.00', '09.00', '10.00'],
+      Jumat:  ['08.00', '08.15', '09.05', '10.00']
+    }
   };
 
   var kelas = new URLSearchParams(location.search).get('kelas') === 'B' ? 'B' : 'A';
@@ -123,7 +136,7 @@
       var k = K[kode];
       var kartu = document.createElement('div');
       kartu.className = 'item';
-      kartu.innerHTML = '<span class="jam">' + JAM[kelas][i] + '</span>' +
+      kartu.innerHTML = '<span class="jam">' + JAM[kelas][hari][i] + '</span>' +
         '<span class="icon">' + (k[1] ? '<img src="' + k[1] + '" alt="">' : k[2]) + '</span>' +
         '<span class="nama">' + k[0] + '</span>';
       var img = kartu.querySelector('img');
