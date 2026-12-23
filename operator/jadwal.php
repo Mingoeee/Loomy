@@ -1,36 +1,151 @@
-<?php
-require_once __DIR__ . '/../config/koneksi.php';
-$USER = wajib_role('operator');
-if (is_post() && ($_POST['aksi'] ?? '') === 'hapus') {
-    csrf_cek();
-    $pdo->prepare('DELETE FROM jadwal WHERE id = ?')->execute([(int) $_POST['id']]);
-    flash_set('ok', 'Jadwal berhasil dihapus.');
-    redirect('operator/jadwal.php');
-}
-$q = trim($_GET['q'] ?? ''); $kelas = kelas_filter($_GET['kelas'] ?? '');
-$where = 'WHERE judul LIKE ?'; $par = ["%$q%"];
-if ($kelas) { $where .= " AND (kelas = ? OR kelas = 'Semua')"; $par[] = $kelas; }   // jadwal "Semua" berlaku untuk tiap kelas
-$st = $pdo->prepare("SELECT COUNT(*) FROM jadwal $where"); $st->execute($par); $total = (int) $st->fetchColumn();
-[$page, $off, $max] = paginasi($total, 8);
-$st = $pdo->prepare("SELECT * FROM jadwal $where ORDER BY tanggal, jam_mulai LIMIT 8 OFFSET $off"); $st->execute($par); $rows = $st->fetchAll();
-$role = 'operator'; $judul = 'Jadwal'; $menu = 'jadwal';
-require __DIR__ . '/../template/header.php';
-?>
-<form class="toolbar" method="get">
-  <div class="search"><input type="search" name="q" value="<?= e($q) ?>" placeholder="Cari Jadwal" aria-label="Cari jadwal"><?= ikon_cari() ?></div>
-  <select name="kelas" data-autosubmit aria-label="Filter kelas">
-    <option value="">Kelas : Semua</option>
-    <?php foreach (['TK A', 'TK B'] as $k): ?><option <?= $kelas === $k ? 'selected' : '' ?>><?= $k ?></option><?php endforeach; ?>
-  </select>
-  <a class="btn btn-hitam right" href="cetak_jadwal.php?kelas=<?= urlencode($kelas) ?>" target="_blank" rel="noopener">🖨 Cetak <?= $kelas ? e($kelas) : 'Semua Kelas' ?></a>
-  <a class="btn btn-main" href="tambah_jadwal.php">+ Tambah Jadwal</a>
-</form>
-<div class="table" style="--cols:50px 1.5fr 1fr 90px 1.3fr 170px">
-  <div class="trow thead"><span>No</span><span>Judul</span><span>Jenis</span><span>Kelas</span><span>Tanggal</span><span>Aksi</span></div>
-  <?php foreach ($rows as $i => $j): ?>
-    <div class="trow"><span><?= $off + $i + 1 ?></span><span><?= e($j['judul']) ?></span><span><?= e(ucfirst($j['jenis'])) ?></span><span><?= e($j['kelas']) ?></span><span><?= e(tgl_indo($j['tanggal'])) ?></span>
-      <span class="acts"><a class="btn btn-ok sm" href="ubah_jadwal.php?id=<?= (int) $j['id'] ?>">Ubah</a><?= form_hapus($j['id'], 'Hapus jadwal ini? Soal kuis pada jadwal ini ikut terhapus.') ?></span></div>
-  <?php endforeach; if (!$rows): ?><div class="empty">Belum ada jadwal.</div><?php endif; ?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOOMY - Jadwal</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Marykate';
+    src: url('fonts/marykate.ttf') format('truetype'),
+         url('fonts/marykate.otf') format('opentype');
+    font-display: swap;
+  }
+  :root { --navy:#1b2a41; --card:#f5f6fc; --shadow:#2b2b2b; --pink:#e8507f; --tab:#fff3c4; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; }
+  body { display:grid; place-items:center; overflow:hidden; background:#0f1115;
+         font-family:'Fredoka','Comic Sans MS',sans-serif; }
+
+  .stage { position:relative; width:min(calc(100vw - 40px), calc((100vh - 40px) * 1.6));
+    aspect-ratio:16/10; container-type:size; overflow:hidden;
+    background:url('gambar/backgroundloomy.png') center/100% 100% no-repeat, linear-gradient(#e3f2f7,#cfe8b4); }
+  .screen { position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; padding-bottom:4cqh; }
+  h1 { font-size:7.6cqh; color:var(--navy); text-shadow:0 3px 0 rgba(255,255,255,.7); }
+
+  .hari { display:flex; gap:1.9cqw; margin-top:4cqh; }
+  .hari button { width:11cqw; padding:.55em 0; font-family:inherit; font-size:4.2cqh; font-weight:700;
+    color:var(--navy); background:var(--tab); border:.4cqh solid var(--pink); border-radius:1.8cqh;
+    box-shadow:0 .8cqh 0 var(--shadow); cursor:pointer; transition:transform .15s; }
+  .hari button:hover { transform:translateY(-3px); }
+  .hari button.aktif { background:#ffd966; }
+
+  .kegiatan { display:flex; gap:3.5cqw; width:86cqw; margin-top:6cqh; }
+  .item { flex:1; height:30cqh; display:flex; flex-direction:column; align-items:center;
+    justify-content:space-between; padding:2cqh 0 2.6cqh; background:var(--card);
+    border-radius:1.6cqh; box-shadow:0 5px 0 var(--shadow); cursor:pointer; transition:transform .15s; }
+  .item:hover { transform:translateY(-4px) rotate(-.6deg); }
+  .jam, .nama { font-size:3.2cqh; font-weight:700; color:#111; line-height:1.1; text-align:center; }
+  .icon { font-size:12cqh; line-height:1; }
+  .icon img { height:16cqh; display:block; }
+
+  .kembali { margin-top:8cqh; min-width:22cqw; padding:.2em .8em;
+    font-family:'Marykate','Fredoka',sans-serif; font-size:5.5cqh; color:#fff; background:var(--pink);
+    border:none; border-radius:12px; box-shadow:0 5px 0 var(--shadow); cursor:pointer; }
+  button:focus-visible { outline:4px solid var(--navy); outline-offset:3px; }
+  @media (prefers-reduced-motion:reduce) { .hari button, .item { transition:none; } }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <main class="screen">
+    <h1 id="judul">Jadwal</h1>
+    <div class="hari" id="hari"></div>
+    <div class="kegiatan" id="kegiatan"></div>
+    <button class="kembali" id="kembali">Kembali</button>
+  </main>
 </div>
-<?= pager($page, $max) ?>
-<?php require __DIR__ . '/../template/footer.php'; ?>
+
+<script>
+  /* Daftar kegiatan: [nama, gambar, emoji cadangan] */
+  var K = {
+    doa:       ['berdoa',    'gambar/doa.png',   '🙏'],
+    belajar:   ['belajar',   'gambar/lampu.png', '💡'],
+    kuis:      ['kuis',      'gambar/kuis.png',  '❓'],
+    pulang:    ['pulang',    'gambar/rumah.png', '🏠'],
+    mewarnai:  ['mewarnai',  '', '🖍️'],
+    menyanyi:  ['menyanyi',  '', '🎵'],
+    olahraga:  ['olahraga',  '', '⚽'],
+    bercerita: ['bercerita', '', '📖'],
+    berhitung: ['berhitung', '', '🔢'],
+    membaca:   ['membaca',   '', '🔤'],
+    menggambar:['menggambar','', '🎨'],
+    balok:     ['main balok','', '🧱']
+  };
+
+  /* Ubah jadwal di sini. Urutan: kegiatan ke-1 sampai ke-4 */
+  var jadwal = {
+    A: {
+      Senin:  ['doa', 'menyanyi',  'mewarnai',  'pulang'],
+      Selasa: ['doa', 'bercerita', 'balok',     'pulang'],
+      Rabu:   ['doa', 'olahraga',  'menyanyi',  'pulang'],
+      Kamis:  ['doa', 'belajar',   'menggambar','pulang'],
+      Jumat:  ['doa', 'mewarnai',  'kuis',      'pulang']
+    },
+    B: {
+      Senin:  ['doa', 'membaca',   'berhitung', 'pulang'],
+      Selasa: ['doa', 'belajar',   'menggambar','pulang'],
+      Rabu:   ['doa', 'olahraga',  'membaca',   'pulang'],
+      Kamis:  ['doa', 'berhitung', 'kuis',      'pulang'],
+      Jumat:  ['doa', 'bercerita', 'balok',     'pulang']
+    }
+  };
+
+  var JAM = {
+    A: ['08.00', '08.15', '09.00', '09.45'],
+    B: ['08.00', '08.15', '09.15', '10.15']
+  };
+
+  var kelas = new URLSearchParams(location.search).get('kelas') === 'B' ? 'B' : 'A';
+  var daftarHari = Object.keys(jadwal[kelas]);
+  var boxHari = document.getElementById('hari');
+  var boxKegiatan = document.getElementById('kegiatan');
+  document.getElementById('judul').textContent = 'Jadwal TK ' + kelas;
+
+  function bicara(teks) {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(teks);
+    u.lang = 'id-ID';
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+  function tampilkanHari(hari) {
+    boxHari.querySelectorAll('button').forEach(function (b) {
+      b.classList.toggle('aktif', b.textContent === hari);
+    });
+    boxKegiatan.innerHTML = '';
+    jadwal[kelas][hari].forEach(function (kode, i) {
+      var k = K[kode];
+      var kartu = document.createElement('div');
+      kartu.className = 'item';
+      kartu.innerHTML = '<span class="jam">' + JAM[kelas][i] + '</span>' +
+        '<span class="icon">' + (k[1] ? '<img src="' + k[1] + '" alt="">' : k[2]) + '</span>' +
+        '<span class="nama">' + k[0] + '</span>';
+      var img = kartu.querySelector('img');
+      if (img) img.onerror = function () { img.parentNode.textContent = k[2]; };
+      kartu.onclick = function () { bicara(k[0]); };
+      boxKegiatan.appendChild(kartu);
+    });
+  }
+
+  daftarHari.forEach(function (hari) {
+    var tombol = document.createElement('button');
+    tombol.textContent = hari;
+    tombol.onclick = function () { bicara(hari); tampilkanHari(hari); };
+    boxHari.appendChild(tombol);
+  });
+
+  var hariIni = new Date().getDay();
+  tampilkanHari(hariIni >= 1 && hariIni <= 5 ? daftarHari[hariIni - 1] : 'Senin');
+
+  document.getElementById('kembali').onclick = function () {
+    location.href = 'pilih-kelas.html';
+  };
+</script>
+</body>
+</html>
