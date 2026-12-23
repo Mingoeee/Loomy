@@ -6,7 +6,7 @@
 <title>LOOMY - Pilih Kelas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
 <style>
   @font-face {
     font-family: 'Marykate';
@@ -38,7 +38,7 @@
 
   h1 {
     position: absolute;
-    top: 21cqh;
+    top: 14cqh;
     width: 100%;
     text-align: center;
     font-family: 'Fredoka', 'Comic Sans MS', sans-serif;
@@ -49,13 +49,13 @@
 
   .pilihan {
     position: absolute;
-    top: 37cqh;
+    top: 31cqh;
     left: 50%;
     transform: translateX(-50%);
     width: 52cqw;
     display: flex;
     flex-direction: column;
-    gap: 7cqh;
+    gap: 6cqh;
   }
 
   .pilihan button {
@@ -77,13 +77,15 @@
 
   .kembali {
     position: absolute;
-    top: 84cqh;
+    top: 79cqh;
     left: 50%;
     transform: translateX(-50%);
     min-width: 22cqw;
     padding: .2em .8em;
     font-family: 'Marykate', 'Fredoka', sans-serif;
     font-size: 5.5cqh;
+    font-weight: 400;
+    font-synthesis: none;
     color: #fff;
     background: #e8507f;
     border: none;
