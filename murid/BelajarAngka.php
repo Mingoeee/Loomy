@@ -296,9 +296,10 @@ $('btnPrev').onclick = () => go(-1);
 
 // Tombol kembali -> materi.php, langsung buka layar "Materi Angka"
 // Jika dibuka dari halaman operator (?dari=operator), kembali ke halaman operator
-const BACK_URL = new URLSearchParams(location.search).get('dari') === 'operator'
-  ? '../operator/lihat_angka.php'
-  : 'materi.php#angka';
+const DARI = new URLSearchParams(location.search).get('dari');
+const BACK_URL = DARI === 'operator' ? '../operator/lihat_angka.php'
+               : DARI === 'guru'     ? '../guru/guru_lihat_angka.php'
+               : 'materi.php#angka';
 $('btnBack').onclick = () => {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   window.location.href = BACK_URL;

@@ -215,9 +215,10 @@ $('btnNext').onclick = () => goTo(cur + 1);
 $('btnPrev').onclick = () => goTo(cur - 1);
 
 // Kembali ke materi.php (layar "Mau belajar apa?"); kalau dibuka dari operator (?dari=operator), ke daftar materi operator
-const BACK_URL = new URLSearchParams(location.search).get('dari') === 'operator'
-  ? '../operator/materi.php'
-  : 'materi.php';
+const DARI = new URLSearchParams(location.search).get('dari');
+const BACK_URL = DARI === 'operator' ? '../operator/materi.php'
+               : DARI === 'guru'     ? '../guru/guru_materi.php'
+               : 'materi.php';
 $('btnBack').onclick = () => {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   window.location.href = BACK_URL;

@@ -365,9 +365,12 @@ document.addEventListener('keydown', e => {
 });
 
 // Jika dibuka dari halaman operator (?dari=operator), tombol kembali pulang ke halaman operator
-if (new URLSearchParams(location.search).get('dari') === 'operator') {
-  document.getElementById('btnBack').href = '../operator/lihat_huruf.php';
-}
+(function () {
+  var dari = new URLSearchParams(location.search).get('dari');
+  var btn = document.getElementById('btnBack');
+  if (dari === 'operator') btn.href = '../operator/lihat_huruf.php';
+  else if (dari === 'guru') btn.href = '../guru/guru_lihat_huruf.php';
+})();
 
 renderLetter();
 </script>

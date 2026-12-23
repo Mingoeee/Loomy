@@ -290,9 +290,10 @@ $('btnPrev').onclick = () => go(-1);
 
 // Kembali ke materi.php, langsung buka layar "Materi Huruf"
 // Jika dibuka dari halaman operator (?dari=operator), kembali ke halaman operator
-const BACK_URL = new URLSearchParams(location.search).get('dari') === 'operator'
-  ? '../operator/lihat_huruf.php'
-  : 'materi.php#huruf';
+const DARI = new URLSearchParams(location.search).get('dari');
+const BACK_URL = DARI === 'operator' ? '../operator/lihat_huruf.php'
+               : DARI === 'guru'     ? '../guru/guru_lihat_huruf.php'
+               : 'materi.php#huruf';
 $('btnBack').onclick = () => {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   window.location.href = BACK_URL;
